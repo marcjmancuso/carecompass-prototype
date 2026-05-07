@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareCompass — Visual Prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#F7F5F0;--cream-d:#EDE9E0;
+  --navy:#0D1B2A;--navy-m:#1A2F45;--navy-l:#243B55;
+  --teal:#1A9E8F;--teal-l:#23C5B3;--teal-p:#E8F7F5;
+  --amber:#E8922A;--amber-p:#FEF3E6;
+  --red:#D94F45;--red-p:#FDECEA;
+  --green:#2DA862;--green-p:#E8F7EF;
+  --violet:#6C5CE7;--violet-p:#F0EEFF;
+  --t1:#0D1B2A;--t2:#4A5568;--t3:#8896A4;
+  --b:rgba(13,27,42,.1);--bs:rgba(13,27,42,.06);
+  --s1:0 1px 3px rgba(13,27,42,.08),0 1px 2px rgba(13,27,42,.05);
+  --s2:0 4px 16px rgba(13,27,42,.1),0 2px 4px rgba(13,27,42,.06);
+  --s3:0 12px 40px rgba(13,27,42,.14);
+  --st:0 4px 20px rgba(26,158,143,.28);
+  --sv:0 4px 20px rgba(108,92,231,.25);
+  --rs:10px;--rm:16px;--rl:24px;--rx:32px;--rp:100px;
+}
+html,body{height:100%;font-family:'Outfit',sans-serif;background:#111827;color:var(--t1);overflow:hidden}
+svg{display:block}
+
+/* ── CHROME ─────────────────────────────── */
+.chrome{display:flex;flex-direction:column;height:100vh}
+.pbar{background:linear-gradient(135deg,#0D1B2A,#1A2F45);border-bottom:1px solid rgba(255,255,255,.07);padding:0 16px;height:52px;display:flex;align-items:center;gap:14px;flex-shrink:0;}
+.pb-logo{display:flex;align-items:center;gap:9px;font-family:'Fraunces',serif;font-size:15px;font-weight:600;color:white;white-space:nowrap;flex-shrink:0;}
+.pb-logo-i{width:28px;height:28px;background:var(--teal);border-radius:8px;display:flex;align-items:center;justify-content:center;}
+.pb-sep{width:1px;height:22px;background:rgba(255,255,255,.12);flex-shrink:0;}
+.pb-lbl{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.3);white-space:nowrap;flex-shrink:0;}
+.tabs{display:flex;gap:3px;flex:1;overflow-x:auto;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none}
+.tab{display:flex;align-items:center;gap:7px;padding:5px 15px;border-radius:var(--rp);font-size:12px;font-weight:600;cursor:pointer;border:1px solid transparent;color:rgba(255,255,255,.45);white-space:nowrap;flex-shrink:0;transition:all .2s;background:none;}
+.tab:hover{color:rgba(255,255,255,.8);background:rgba(255,255,255,.06);}
+.tab.on{background:var(--teal);color:white;box-shadow:0 2px 12px rgba(26,158,143,.3);}
+.tab.ai-tab.on{background:var(--violet);box-shadow:0 2px 12px rgba(108,92,231,.3);}
+.tab-n{width:17px;height:17px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:700;flex-shrink:0;}
+.tab.on .tab-n{background:rgba(255,255,255,.25);}
+.tab-new{font-size:9px;font-weight:700;background:var(--violet);color:white;padding:1px 6px;border-radius:var(--rp);letter-spacing:.04em;}
+
+.area{flex:1;overflow:hidden;position:relative;}
+.sp{position:absolute;inset:0;overflow-y:auto;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .28s,transform .28s;}
+.sp.on{opacity:1;pointer-events:all;transform:translateY(0);}
+
+/* ── ATOMS ──────────────────────────────── */
+.card{background:white;border:1px solid var(--bs);border-radius:var(--rm);box-shadow:var(--s1);padding:18px;transition:box-shadow .2s;}
+.card:hover{box-shadow:var(--s2);}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 20px;border-radius:var(--rp);font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .2s;}
+.btp{background:var(--teal);color:white;box-shadow:var(--st);}
+.btp:hover{background:var(--teal-l);transform:translateY(-1px);}
+.btn-v{background:var(--violet);color:white;box-shadow:var(--sv);}
+.btn-v:hover{background:#7D6FF0;transform:translateY(-1px);}
+.btn-nv{background:var(--navy);color:white;}
+.btn-nv:hover{background:var(--navy-m);transform:translateY(-1px);}
+.bto{background:transparent;color:var(--t1);border:1.5px solid var(--b);}
+.bto:hover{background:var(--cream);}
+.bsm{padding:6px 14px;font-size:11.5px;}
+.blg{padding:14px 30px;font-size:14.5px;}
+.bfw{width:100%;}
+.tag{display:inline-flex;align-items:center;padding:3px 9px;border-radius:var(--rp);font-size:11px;font-weight:600;}
+.tt{background:var(--teal-p);color:var(--teal);}
+.ta{background:var(--amber-p);color:var(--amber);}
+.tr{background:var(--red-p);color:var(--red);}
+.tn{background:rgba(13,27,42,.08);color:var(--navy);}
+.tg{background:var(--green-p);color:var(--green);}
+.tv{background:var(--violet-p);color:var(--violet);}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;}
+.sl{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);margin-bottom:12px;}
+.wh{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;}
+.wh a{font-size:11.5px;font-weight:500;color:var(--teal);cursor:pointer;}
+.ph{font-family:'Fraunces',serif;font-size:22px;font-weight:600;color:var(--navy);margin-bottom:3px;}
+.ps{font-size:13px;color:var(--t3);margin-bottom:20px;}
+
+/* Alerts */
+.al{border-radius:var(--rm);padding:14px 18px;display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;}
+.al.r{background:var(--red-p);border:1px solid rgba(217,79,69,.2);}
+.al.a{background:var(--amber-p);border:1px solid rgba(232,146,42,.2);}
+.al.t{background:var(--teal-p);border:1px solid rgba(26,158,143,.2);}
+.al.v{background:var(--violet-p);border:1px solid rgba(108,92,231,.2);}
+.al-ic{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:15px;}
+.al.r .al-ic{background:rgba(217,79,69,.12);}
+.al.a .al-ic{background:rgba(232,146,42,.12);}
+.al.t .al-ic{background:rgba(26,158,143,.12);}
+.al.v .al-ic{background:rgba(108,92,231,.12);}
+.al-tt{font-size:12.5px;font-weight:700;margin-bottom:3px;}
+.al.r .al-tt{color:var(--red);}.al.a .al-tt{color:var(--amber);}.al.t .al-tt{color:var(--teal);}.al.v .al-tt{color:var(--violet);}
+.al-bd{font-size:12px;color:var(--t2);line-height:1.5;}
+.al-btn{margin-top:8px;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:5px 11px;border-radius:var(--rp);border:none;cursor:pointer;}
+.al.r .al-btn{background:var(--red);color:white;}.al.a .al-btn{background:var(--amber);color:white;}.al.t .al-btn{background:var(--teal);color:white;}.al.v .al-btn{background:var(--violet);color:white;}
+
+/* Stats */
+.st{background:white;border:1px solid var(--bs);border-radius:var(--rm);padding:18px;box-shadow:var(--s1);}
+.sv2{font-family:'Fraunces',serif;font-size:34px;font-weight:600;line-height:1;margin-bottom:5px;}
+.sl2{font-size:11.5px;color:var(--t3);font-weight:500;}
+.st.r{border-top:3px solid var(--red);}.st.r .sv2{color:var(--red);}
+.st.t{border-top:3px solid var(--teal);}.st.t .sv2{color:var(--teal);}
+.st.a{border-top:3px solid var(--amber);}.st.a .sv2{color:var(--amber);}
+.st.g{border-top:3px solid var(--green);}.st.g .sv2{color:var(--green);}
+.st.v{border-top:3px solid var(--violet);}.st.v .sv2{color:var(--violet);}
+
+/* Med items */
+.mi{display:flex;align-items:center;gap:11px;padding:12px 13px;border-radius:var(--rs);transition:background .15s;cursor:pointer;border-bottom:1px solid var(--bs);}
+.mi:last-child{border-bottom:none;}
+.mi:hover{background:var(--cream);}
+.mi-ic{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.mn{font-size:12.5px;font-weight:600;color:var(--navy);}
+.md{font-size:11px;color:var(--t3);margin-top:2px;}
+.mb{margin-left:auto;padding:3px 9px;border-radius:var(--rp);font-size:10.5px;font-weight:600;white-space:nowrap;flex-shrink:0;}
+.mb.c{background:var(--red-p);color:var(--red);}
+.mb.rf{background:var(--amber-p);color:var(--amber);}
+.mb.ok{background:var(--green-p);color:var(--green);}
+
+/* Appointments */
+.ap{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--bs);align-items:flex-start;}
+.ap:last-child{border-bottom:none;}
+.ab{width:44px;height:50px;border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;background:var(--cream);border:1px solid var(--b);}
+.ab.u{background:var(--red-p);border-color:rgba(217,79,69,.2);}
+.ad{font-family:'Fraunces',serif;font-size:19px;font-weight:600;line-height:1;color:var(--navy);}
+.ab.u .ad{color:var(--red);}
+.am{font-size:8.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--t3);}
+.ab.u .am{color:var(--red);}
+.at{font-size:13px;font-weight:600;color:var(--navy);margin-bottom:2px;}
+.apr{font-size:11.5px;color:var(--t2);margin-bottom:2px;}
+.aloc{font-size:11px;color:var(--t3);}
+
+/* Portal */
+.pt{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:var(--rs);background:white;border:1px solid var(--bs);box-shadow:var(--s1);}
+.pl{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:white;flex-shrink:0;}
+.ps2{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:500;margin-top:3px;}
+.ps2.cn{color:var(--green);}.ps2.dc{color:var(--t3);}
+.sd{width:6px;height:6px;border-radius:50%;}
+.cn .sd{background:var(--green);}.dc .sd{background:var(--t3);}
+
+/* Refill bars */
+.rb{margin-bottom:12px;}
+.rbh{display:flex;justify-content:space-between;margin-bottom:5px;font-size:12px;}
+.rbt{height:5px;background:var(--cream-d);border-radius:3px;overflow:hidden;}
+.rbf{height:100%;border-radius:3px;}
+
+/* Time slots */
+.ts{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--bs);align-items:flex-start;}
+.ts:last-child{border-bottom:none;}
+.tsl{font-size:10px;font-weight:700;color:var(--t3);width:48px;flex-shrink:0;padding-top:3px;text-transform:uppercase;letter-spacing:.05em;}
+.tsm{display:flex;flex-wrap:wrap;gap:4px;}
+.tsp{display:inline-flex;align-items:center;padding:3px 8px;border-radius:var(--rp);font-size:10.5px;font-weight:500;border:1px solid;}
+
+/* Doc */
+.dc2{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid var(--bs);cursor:pointer;}
+.dc2:last-child{border-bottom:none;}
+.dc2:hover .dc2-n{color:var(--teal);}
+.dc2-ic{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.dc2-n{font-size:12.5px;font-weight:600;color:var(--navy);margin-bottom:2px;}
+.dc2-t{font-size:10.5px;color:var(--t3);}
+
+/* Sidebar */
+.sb{width:64px;background:var(--navy);display:flex;flex-direction:column;align-items:center;padding:18px 0 14px;gap:4px;flex-shrink:0;}
+.sb-l{width:36px;height:36px;background:var(--teal);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;}
+.ni{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;color:rgba(255,255,255,.4);position:relative;background:none;border:none;}
+.ni:hover{color:rgba(255,255,255,.8);background:rgba(255,255,255,.06);}
+.ni.on{color:white;background:var(--teal);}
+.ni.on-v{color:white;background:var(--violet);}
+.ni svg{width:18px;height:18px;}
+.nb{position:absolute;top:7px;right:7px;width:6px;height:6px;background:var(--red);border-radius:50%;border:2px solid var(--navy);}
+.nb-v{position:absolute;top:7px;right:7px;width:6px;height:6px;background:var(--violet);border-radius:50%;border:2px solid var(--navy);}
+.sb-sp{flex:1;}
+.sb-av{width:32px;height:32px;background:linear-gradient(135deg,var(--teal),var(--teal-l));border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;color:white;cursor:pointer;}
+
+/* Topbar */
+.tb{background:white;border-bottom:1px solid var(--bs);padding:0 22px;height:58px;display:flex;align-items:center;gap:14px;flex-shrink:0;}
+.tbt{font-family:'Fraunces',serif;font-size:18px;font-weight:600;color:var(--navy);flex:1;}
+.tbp{display:flex;align-items:center;gap:8px;background:var(--cream);border:1px solid var(--b);border-radius:var(--rp);padding:5px 11px 5px 6px;cursor:pointer;}
+.tba{width:26px;height:26px;background:linear-gradient(135deg,#F7B731,var(--amber));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:white;}
+.pn{font-size:12px;font-weight:600;color:var(--navy);}
+.ps3{font-size:10px;color:var(--t3);}
+.bell{width:34px;height:34px;border-radius:8px;border:1px solid var(--b);background:white;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;color:var(--t2);}
+.bell:hover{background:var(--cream);}
+.bell .dot{position:absolute;top:7px;right:7px;width:6px;height:6px;background:var(--red);border-radius:50%;border:2px solid white;}
+
+/* App shell */
+.app{display:flex;height:100%;min-height:500px;}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;background:var(--cream);}
+.inner{flex:1;overflow-y:auto;padding:22px;}
+
+/* Form */
+.fg{margin-bottom:15px;}
+.fl{display:block;font-size:11px;font-weight:700;color:var(--t2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em;}
+.fi2{width:100%;padding:11px 14px;border:1.5px solid var(--b);border-radius:var(--rs);font-family:'Outfit',sans-serif;font-size:13.5px;color:var(--navy);background:white;transition:border-color .15s,box-shadow .15s;outline:none;}
+.fi2:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(26,158,143,.12);}
+.fi2::placeholder{color:var(--t3);}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:11px;}
+.for{text-align:center;position:relative;margin:16px 0;}
+.for::before{content:'';position:absolute;top:50%;left:0;right:0;height:1px;background:var(--b);}
+.for span{position:relative;background:white;padding:0 11px;font-size:11px;color:var(--t3);font-weight:500;text-transform:uppercase;letter-spacing:.05em;}
+.soc{width:100%;padding:10px;border:1.5px solid var(--b);border-radius:var(--rs);background:white;font-family:'Outfit',sans-serif;font-size:13px;font-weight:500;color:var(--navy);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;transition:background .15s;margin-bottom:8px;}
+.soc:hover{background:var(--cream);}
+.ci{display:flex;align-items:center;border:1.5px solid var(--b);border-radius:var(--rs);overflow:hidden;transition:border-color .15s,box-shadow .15s;}
+.ci:focus-within{border-color:var(--teal);box-shadow:0 0 0 3px rgba(26,158,143,.12);}
+.ci-ico{padding:0 11px;color:var(--t3);display:flex;align-items:center;border-right:1px solid var(--bs);height:44px;background:var(--cream);flex-shrink:0;}
+.ci .fi2{border:none;box-shadow:none;border-radius:0;}
+.ci .fi2:focus{box-shadow:none;}
+.acb{display:flex;align-items:center;gap:7px;margin-bottom:16px;}
+.acb input{width:14px;height:14px;accent-color:var(--teal);}
+.acb label{font-size:12px;color:var(--t2);cursor:pointer;}
+.sn{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--t3);margin-top:4px;}
+
+/* Pricing */
+.pc-bg{min-height:100%;background:white;padding:32px 24px;}
+.pch{text-align:center;padding:0 16px 32px;}
+.pch-hl{font-family:'Fraunces',serif;font-size:31px;font-weight:600;color:var(--navy);margin-bottom:9px;line-height:1.2;}
+.pch-sub{font-size:14px;color:var(--t2);line-height:1.6;max-width:440px;margin:0 auto 20px;}
+.trbdg{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,var(--teal-p),#D4F5F0);border:1px solid rgba(26,158,143,.3);border-radius:var(--rp);padding:6px 16px;font-size:12px;font-weight:600;color:var(--teal);margin-bottom:24px;}
+.btg{display:inline-flex;background:var(--cream-d);border-radius:var(--rp);padding:3px;}
+.to{padding:7px 16px;border-radius:var(--rp);font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;color:var(--t2);display:flex;align-items:center;gap:6px;}
+.to.on{background:white;color:var(--navy);box-shadow:var(--s1);}
+.sc{background:var(--green);color:white;font-size:9px;font-weight:700;padding:2px 6px;border-radius:var(--rp);}
+.pg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;max-width:860px;margin:0 auto 28px;}
+.pc2{background:white;border:1.5px solid var(--b);border-radius:var(--rl);padding:24px 20px 20px;position:relative;transition:all .25s;cursor:pointer;}
+.pc2:hover{border-color:var(--teal);box-shadow:0 8px 28px rgba(26,158,143,.14);transform:translateY(-2px);}
+.pc2.ft{border-color:var(--teal);background:linear-gradient(160deg,white 55%,var(--teal-p));box-shadow:0 8px 28px rgba(26,158,143,.18);transform:translateY(-4px);}
+.ftl{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--teal);color:white;font-size:10px;font-weight:700;padding:3px 13px;border-radius:var(--rp);white-space:nowrap;letter-spacing:.04em;}
+.ptier{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--t3);margin-bottom:4px;}
+.pc2.ft .ptier{color:var(--teal);}
+.pname{font-family:'Fraunces',serif;font-size:20px;font-weight:600;color:var(--navy);margin-bottom:11px;}
+.ppr{display:flex;align-items:baseline;gap:3px;margin-bottom:4px;}
+.pamt{font-family:'Fraunces',serif;font-size:38px;font-weight:600;color:var(--navy);line-height:1;}
+.pper{font-size:13px;color:var(--t3);}
+.pnote{font-size:10.5px;color:var(--green);font-weight:500;margin-bottom:16px;min-height:15px;}
+.pdiv{height:1px;background:var(--bs);margin:14px 0;}
+.pf{margin-bottom:20px;}
+.fi3{display:flex;align-items:flex-start;gap:8px;padding:3px 0;font-size:12px;color:var(--t2);}
+.fc{width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.fc.y{background:var(--teal-p);color:var(--teal);}
+.fc.n{background:var(--cream-d);color:var(--t3);}
+.fc svg{width:8px;height:8px;}
+
+/* ════════════════════════════════════════
+   AI ANALYST SCREEN — SIGNATURE DESIGN
+════════════════════════════════════════ */
+.ai-shell{
+  display:flex;height:100%;
+  background:var(--navy);
+}
+
+/* Left intelligence panel */
+.ai-left{
+  width:300px;flex-shrink:0;
+  background:linear-gradient(180deg,#0D1B2A 0%,#111F30 100%);
+  border-right:1px solid rgba(255,255,255,.07);
+  display:flex;flex-direction:column;
+  overflow:hidden;
+}
+
+.ai-left-header{
+  padding:20px 18px 16px;
+  border-bottom:1px solid rgba(255,255,255,.06);
+  flex-shrink:0;
+}
+
+.ai-logo-row{
+  display:flex;align-items:center;gap:9px;margin-bottom:14px;
+}
+.ai-orb{
+  width:32px;height:32px;
+  background:linear-gradient(135deg,var(--violet),#9B8FF0);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 16px rgba(108,92,231,.4);
+  flex-shrink:0;
+}
+.ai-name{font-family:'Fraunces',serif;font-size:15px;font-weight:600;color:white;}
+.ai-sub{font-size:10.5px;color:rgba(255,255,255,.4);margin-top:1px;}
+
+/* AI sub-tabs */
+.ai-tabs{
+  display:flex;gap:2px;
+  background:rgba(255,255,255,.04);
+  border-radius:var(--rs);padding:3px;
+}
+.ai-tab{
+  flex:1;padding:6px 8px;border-radius:7px;font-size:11px;font-weight:600;
+  color:rgba(255,255,255,.4);cursor:pointer;transition:all .2s;
+  text-align:center;border:none;background:none;
+}
+.ai-tab.on{background:var(--violet);color:white;box-shadow:0 2px 8px rgba(108,92,231,.3);}
+
+.ai-feed{
+  flex:1;overflow-y:auto;padding:14px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.ai-feed::-webkit-scrollbar{width:3px;}
+.ai-feed::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:2px;}
+
+/* Intelligence cards in left panel */
+.intel-card{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:var(--rm);
+  padding:13px;
+  cursor:pointer;
+  transition:all .2s;
+}
+.intel-card:hover{background:rgba(255,255,255,.08);border-color:rgba(108,92,231,.3);}
+.intel-card.active{background:rgba(108,92,231,.15);border-color:rgba(108,92,231,.4);}
+
+.ic-type{
+  display:flex;align-items:center;gap:6px;
+  font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  margin-bottom:7px;
+}
+.ic-type.contra{color:#FF6B6B;}
+.ic-type.insight{color:var(--teal-l);}
+.ic-type.action{color:var(--amber);}
+.ic-type.prep{color:var(--violet);}
+
+.ic-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.contra .ic-dot{background:#FF6B6B;}
+.insight .ic-dot{background:var(--teal-l);}
+.action .ic-dot{background:var(--amber);}
+.prep .ic-dot{background:var(--violet);}
+
+.ic-title{font-size:12px;font-weight:600;color:rgba(255,255,255,.9);margin-bottom:4px;line-height:1.4;}
+.ic-body{font-size:11px;color:rgba(255,255,255,.5);line-height:1.5;}
+.ic-source{font-size:10px;color:rgba(255,255,255,.3);margin-top:6px;font-style:italic;}
+
+/* Right main panel */
+.ai-right{
+  flex:1;display:flex;flex-direction:column;overflow:hidden;
+  background:var(--cream);
+}
+
+.ai-right-header{
+  background:white;border-bottom:1px solid var(--bs);
+  padding:16px 24px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.ai-right-title{font-family:'Fraunces',serif;font-size:18px;font-weight:600;color:var(--navy);}
+.ai-right-sub{font-size:12px;color:var(--t3);margin-top:2px;}
+
+.ai-right-body{flex:1;overflow-y:auto;padding:22px;}
+.ai-right-body::-webkit-scrollbar{width:4px;}
+.ai-right-body::-webkit-scrollbar-thumb{background:var(--b);border-radius:2px;}
+
+/* Analysis panels */
+.analysis-panel{display:none;}
+.analysis-panel.on{display:block;}
+
+/* Insight block */
+.insight-block{
+  background:white;border:1px solid var(--bs);border-radius:var(--rm);
+  padding:20px;margin-bottom:14px;box-shadow:var(--s1);
+  transition:box-shadow .2s;
+}
+.insight-block:hover{box-shadow:var(--s2);}
+
+.ib-header{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px;}
+.ib-badge{
+  padding:4px 10px;border-radius:var(--rp);font-size:10.5px;font-weight:700;
+  letter-spacing:.04em;white-space:nowrap;flex-shrink:0;
+}
+.ib-badge.contra{background:rgba(255,107,107,.12);color:#FF6B6B;border:1px solid rgba(255,107,107,.2);}
+.ib-badge.insight{background:var(--teal-p);color:var(--teal);border:1px solid rgba(26,158,143,.2);}
+.ib-badge.action{background:var(--amber-p);color:var(--amber);border:1px solid rgba(232,146,42,.2);}
+.ib-badge.gap{background:var(--red-p);color:var(--red);border:1px solid rgba(217,79,69,.2);}
+.ib-badge.trend{background:var(--violet-p);color:var(--violet);border:1px solid rgba(108,92,231,.2);}
+
+.ib-title{font-size:14px;font-weight:700;color:var(--navy);line-height:1.3;}
+.ib-body{font-size:13px;color:var(--t2);line-height:1.65;margin-bottom:12px;}
+
+.source-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+.source-chip{
+  display:inline-flex;align-items:center;gap:5px;
+  background:var(--cream);border:1px solid var(--b);
+  border-radius:var(--rs);padding:4px 10px;
+  font-size:10.5px;font-weight:500;color:var(--t2);
+  cursor:pointer;transition:border-color .15s;
+}
+.source-chip:hover{border-color:var(--teal);}
+.source-chip-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+
+.ib-action{
+  background:var(--cream);border-radius:var(--rs);
+  padding:10px 14px;font-size:12px;color:var(--t2);
+  border-left:3px solid var(--violet);
+  line-height:1.5;
+}
+
+/* Appointment prep cards */
+.prep-card{
+  background:white;border:1px solid var(--bs);border-radius:var(--rm);
+  overflow:hidden;margin-bottom:14px;box-shadow:var(--s1);
+}
+.prep-header{
+  padding:16px 20px;display:flex;align-items:center;gap:14px;
+  border-bottom:1px solid var(--bs);
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy-m) 100%);
+}
+.prep-dr-ava{
+  width:42px;height:42px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:13px;color:white;flex-shrink:0;
+}
+.prep-dr-name{font-weight:700;font-size:14px;color:white;}
+.prep-dr-spec{font-size:11.5px;color:rgba(255,255,255,.55);margin-top:2px;}
+.prep-date{margin-left:auto;text-align:right;}
+.prep-date-num{font-family:'Fraunces',serif;font-size:22px;font-weight:600;color:white;line-height:1;}
+.prep-date-mo{font-size:10px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.06em;}
+.prep-urgency{
+  padding:10px 20px;font-size:12px;font-weight:500;
+  display:flex;align-items:center;gap:8px;
+}
+.prep-urgency.high{background:var(--red-p);color:var(--red);}
+.prep-urgency.med{background:var(--amber-p);color:var(--amber);}
+
+.prep-questions{padding:16px 20px;}
+.pq-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--t3);margin-bottom:12px;}
+.pq-item{
+  display:flex;align-items:flex-start;gap:11px;
+  padding:11px 0;border-bottom:1px solid var(--bs);
+}
+.pq-item:last-child{border-bottom:none;}
+.pq-num{
+  width:22px;height:22px;border-radius:50%;
+  background:var(--violet-p);color:var(--violet);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;flex-shrink:0;margin-top:1px;
+}
+.pq-text{font-size:13px;color:var(--t1);line-height:1.5;flex:1;}
+.pq-why{font-size:11px;color:var(--t3);margin-top:3px;line-height:1.4;}
+.pq-tag{margin-left:auto;flex-shrink:0;}
+
+.prep-footer{
+  padding:14px 20px;
+  border-top:1px solid var(--bs);
+  background:var(--cream);
+  display:flex;gap:8px;align-items:center;
+}
+
+/* Message hub */
+.msg-thread{
+  background:white;border:1px solid var(--bs);border-radius:var(--rm);
+  overflow:hidden;margin-bottom:14px;box-shadow:var(--s1);
+}
+.msg-thread-header{
+  padding:14px 18px;border-bottom:1px solid var(--bs);
+  display:flex;align-items:center;gap:12px;
+  background:white;
+}
+.msg-thread-ava{
+  width:38px;height:38px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:12px;color:white;flex-shrink:0;
+}
+.msg-thread-name{font-weight:700;font-size:13px;color:var(--navy);}
+.msg-thread-portal{font-size:11px;color:var(--t3);}
+.msg-thread-unread{
+  margin-left:auto;background:var(--violet);color:white;
+  font-size:10px;font-weight:700;padding:2px 8px;border-radius:var(--rp);
+}
+.msg-thread-analyzed{
+  margin-left:6px;
+  display:flex;align-items:center;gap:4px;
+  font-size:10px;font-weight:600;color:var(--violet);
+  background:var(--violet-p);padding:2px 8px;border-radius:var(--rp);
+}
+
+.msg-list{padding:10px 18px;}
+.msg-item{
+  padding:10px 0;border-bottom:1px solid var(--bs);
+}
+.msg-item:last-child{border-bottom:none;}
+.msg-meta{display:flex;align-items:center;gap:8px;margin-bottom:5px;}
+.msg-sender{font-size:12px;font-weight:600;color:var(--navy);}
+.msg-date{font-size:11px;color:var(--t3);}
+.msg-preview{font-size:12.5px;color:var(--t2);line-height:1.5;margin-bottom:6px;}
+
+.ai-extraction{
+  background:linear-gradient(135deg,var(--violet-p),rgba(108,92,231,.05));
+  border:1px solid rgba(108,92,231,.15);
+  border-radius:var(--rs);padding:10px 12px;
+  margin-top:6px;
+}
+.ai-ex-label{
+  display:flex;align-items:center;gap:5px;
+  font-size:10px;font-weight:700;color:var(--violet);
+  text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;
+}
+.ai-ex-item{
+  display:flex;align-items:flex-start;gap:7px;
+  font-size:12px;color:var(--t2);padding:3px 0;line-height:1.4;
+}
+.ai-ex-bullet{
+  width:16px;height:16px;border-radius:50%;
+  background:var(--violet-p);color:var(--violet);
+  display:flex;align-items:center;justify-content:center;
+  font-size:8px;flex-shrink:0;margin-top:1px;font-weight:700;
+}
+
+.draft-reply{
+  background:var(--cream);border:1px solid var(--b);
+  border-radius:var(--rs);padding:12px 14px;margin-top:10px;
+}
+.dr-label{font-size:10.5px;font-weight:600;color:var(--violet);margin-bottom:7px;display:flex;align-items:center;gap:5px;}
+.dr-text{font-size:12.5px;color:var(--t2);line-height:1.55;font-style:italic;}
+.dr-actions{display:flex;gap:8px;margin-top:10px;}
+
+/* Upload zone */
+.upload-zone{
+  border:2px dashed rgba(108,92,231,.3);
+  border-radius:var(--rm);padding:28px;
+  text-align:center;background:var(--violet-p);
+  margin-bottom:18px;cursor:pointer;transition:all .2s;
+}
+.upload-zone:hover{border-color:var(--violet);background:rgba(108,92,231,.08);}
+.upload-icon{font-size:28px;margin-bottom:10px;}
+.upload-title{font-size:14px;font-weight:600;color:var(--violet);margin-bottom:4px;}
+.upload-sub{font-size:12px;color:var(--t3);}
+
+/* Contradiction banner */
+.contra-banner{
+  background:linear-gradient(135deg,rgba(255,107,107,.1),rgba(255,107,107,.05));
+  border:1px solid rgba(255,107,107,.25);
+  border-radius:var(--rm);padding:16px 20px;
+  margin-bottom:14px;
+  display:flex;gap:14px;align-items:flex-start;
+}
+.contra-pulse{
+  width:36px;height:36px;border-radius:50%;
+  background:rgba(255,107,107,.15);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;font-size:16px;
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,107,107,.3)}50%{box-shadow:0 0 0 8px rgba(255,107,107,0)}}
+
+/* Modal */
+.ov{position:fixed;inset:0;background:rgba(13,27,42,.55);backdrop-filter:blur(4px);z-index:999;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s;}
+.ov.on{opacity:1;pointer-events:all;}
+.mo{background:white;border-radius:var(--rx);padding:32px;width:100%;max-width:450px;max-height:92vh;overflow-y:auto;box-shadow:var(--s3);transform:translateY(18px) scale(.97);transition:transform .3s;position:relative;}
+.ov.on .mo{transform:translateY(0) scale(1);}
+.mc{position:absolute;top:16px;right:16px;width:28px;height:28px;border-radius:50%;background:var(--cream);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--t2);font-size:16px;}
+.mc:hover{background:var(--cream-d);}
+.mpb{background:linear-gradient(135deg,var(--navy),var(--navy-m));border-radius:var(--rm);padding:17px 19px;margin-bottom:22px;display:flex;justify-content:space-between;align-items:center;}
+.mpn{font-family:'Fraunces',serif;font-size:16px;color:white;}
+.mpd{font-size:11px;color:rgba(255,255,255,.5);margin-top:2px;}
+.mpp{font-family:'Fraunces',serif;font-size:24px;color:var(--teal-l);}
+.mtn{display:flex;align-items:center;gap:8px;background:var(--teal-p);border:1px solid rgba(26,158,143,.2);border-radius:var(--rs);padding:10px 13px;font-size:12px;color:var(--teal);font-weight:500;margin-bottom:20px;}
+.suc-ic{width:72px;height:72px;background:var(--teal-p);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:32px;}
+
+/* ════ MESSAGES SCREEN ════ */
+.msg-screen{display:flex;height:100%;min-height:500px;}
+.msg-sidebar{
+  width:280px;flex-shrink:0;
+  background:white;border-right:1px solid var(--bs);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.msg-sidebar-header{
+  padding:18px 18px 14px;border-bottom:1px solid var(--bs);flex-shrink:0;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.msg-sidebar-title{font-family:'Fraunces',serif;font-size:16px;font-weight:600;color:var(--navy);}
+.msg-provider-list{flex:1;overflow-y:auto;padding:10px 10px;}
+.msg-provider-item{
+  display:flex;align-items:center;gap:11px;
+  padding:11px 10px;border-radius:var(--rm);cursor:pointer;
+  transition:background .15s;margin-bottom:2px;
+}
+.msg-provider-item:hover{background:var(--cream);}
+.msg-provider-item.active{background:var(--violet-p);border:1px solid rgba(108,92,231,.15);}
+.msg-provider-item.locked{opacity:.55;cursor:default;}
+.msg-prov-ava{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;color:white;flex-shrink:0;}
+.msg-prov-name{font-size:12.5px;font-weight:600;color:var(--navy);margin-bottom:2px;}
+.msg-prov-preview{font-size:11px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px;}
+.msg-prov-lock{margin-left:auto;font-size:14px;flex-shrink:0;}
+.msg-prov-unread{
+  margin-left:auto;width:18px;height:18px;border-radius:50%;
+  background:var(--violet);color:white;
+  font-size:9.5px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.msg-prov-ai{
+  display:flex;align-items:center;gap:3px;
+  font-size:10px;font-weight:600;color:var(--violet);
+  background:var(--violet-p);padding:1px 7px;border-radius:var(--rp);
+  margin-left:auto;flex-shrink:0;
+}
+
+/* Main message area */
+.msg-main{flex:1;display:flex;flex-direction:column;overflow:hidden;background:var(--cream);}
+.msg-main-header{
+  background:white;border-bottom:1px solid var(--bs);
+  padding:14px 22px;flex-shrink:0;
+  display:flex;align-items:center;gap:14px;
+}
+.msg-main-dr{font-family:'Fraunces',serif;font-size:16px;font-weight:600;color:var(--navy);}
+.msg-main-sub{font-size:11.5px;color:var(--t3);margin-top:2px;}
+.msg-body{flex:1;overflow-y:auto;padding:20px;}
+.msg-compose{
+  background:white;border-top:1px solid var(--bs);
+  padding:14px 20px;flex-shrink:0;
+  display:flex;gap:10px;align-items:flex-end;
+}
+.msg-compose-input{
+  flex:1;border:1.5px solid var(--b);border-radius:var(--rm);
+  padding:10px 14px;font-family:'Outfit',sans-serif;font-size:13px;
+  color:var(--navy);resize:none;outline:none;
+  transition:border-color .15s,box-shadow .15s;min-height:44px;
+}
+.msg-compose-input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(26,158,143,.12);}
+.msg-compose-input::placeholder{color:var(--t3);}
+
+/* Locked gate */
+.msg-locked-gate{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding:40px 32px;text-align:center;
+  background:var(--cream);
+}
+.gate-orb{
+  width:72px;height:72px;
+  background:linear-gradient(135deg,var(--violet),#9B8FF0);
+  border-radius:22px;margin:0 auto 22px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:30px;box-shadow:0 8px 28px rgba(108,92,231,.3);
+}
+.gate-hl{font-family:'Fraunces',serif;font-size:24px;font-weight:600;color:var(--navy);margin-bottom:10px;line-height:1.2;}
+.gate-body{font-size:14px;color:var(--t2);line-height:1.65;max-width:400px;margin:0 auto 28px;}
+.gate-features{
+  display:flex;flex-direction:column;gap:10px;
+  max-width:380px;margin:0 auto 32px;text-align:left;
+}
+.gate-feat{
+  display:flex;align-items:flex-start;gap:11px;
+  background:white;border:1px solid var(--bs);border-radius:var(--rm);
+  padding:12px 14px;box-shadow:var(--s1);
+}
+.gate-feat-ico{
+  width:32px;height:32px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;flex-shrink:0;
+}
+.gate-feat-title{font-size:13px;font-weight:600;color:var(--navy);margin-bottom:2px;}
+.gate-feat-sub{font-size:11.5px;color:var(--t3);line-height:1.4;}
+.gate-tier-pills{display:flex;gap:8px;justify-content:center;margin-bottom:24px;flex-wrap:wrap;}
+.gate-pill{
+  display:flex;align-items:center;gap:6px;
+  padding:6px 14px;border-radius:var(--rp);font-size:12px;font-weight:600;
+  border:1.5px solid;
+}
+.gate-pill.care{background:var(--teal-p);color:var(--teal);border-color:rgba(26,158,143,.3);}
+.gate-pill.complete{background:var(--violet-p);color:var(--violet);border-color:rgba(108,92,231,.3);}
+
+/* Blurred preview strip */
+.blur-preview{
+  position:relative;overflow:hidden;border-radius:var(--rm);
+  margin-bottom:24px;max-width:480px;width:100%;
+}
+.blur-inner{filter:blur(5px);pointer-events:none;opacity:.6;}
+.blur-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 0%,rgba(247,245,240,.95) 70%);
+  display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px;
+}
+.blur-label{font-size:11.5px;font-weight:600;color:var(--t3);display:flex;align-items:center;gap:5px;}
+
+/* Message bubbles */
+.bubble-row{display:flex;gap:10px;margin-bottom:14px;align-items:flex-end;}
+.bubble-row.from-dr{flex-direction:row;}
+.bubble-row.from-me{flex-direction:row-reverse;}
+.bubble-ava{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:700;color:white;flex-shrink:0;}
+.bubble{
+  max-width:72%;padding:11px 14px;border-radius:16px;
+  font-size:13px;line-height:1.55;
+}
+.from-dr .bubble{background:white;color:var(--t1);border:1px solid var(--bs);border-bottom-left-radius:4px;box-shadow:var(--s1);}
+.from-me .bubble{background:var(--navy);color:white;border-bottom-right-radius:4px;}
+.bubble-time{font-size:10.5px;color:var(--t3);margin-top:4px;text-align:right;}
+.from-dr .bubble-time{text-align:left;}
+
+.ai-inline{
+  background:linear-gradient(135deg,var(--violet-p),rgba(108,92,231,.04));
+  border:1px solid rgba(108,92,231,.18);
+  border-radius:var(--rm);padding:13px 16px;
+  margin:10px 0 16px 38px;
+}
+.ai-inline-label{
+  display:flex;align-items:center;gap:5px;
+  font-size:10px;font-weight:700;color:var(--violet);
+  text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;
+}
+.ai-inline-item{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;color:var(--t2);padding:3px 0;line-height:1.4;}
+.ai-bullet{width:16px;height:16px;border-radius:50%;background:var(--violet-p);color:var(--violet);display:flex;align-items:center;justify-content:center;font-size:8px;flex-shrink:0;margin-top:1px;font-weight:700;}
+
+.draft-bar{
+  background:linear-gradient(135deg,var(--violet),#7D6FF0);
+  border-radius:var(--rm);padding:14px 18px;
+  margin-bottom:12px;
+}
+.draft-bar-label{font-size:10.5px;font-weight:700;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;display:flex;align-items:center;gap:5px;}
+.draft-bar-text{font-size:13px;color:white;line-height:1.55;font-style:italic;margin-bottom:12px;}
+.draft-bar-actions{display:flex;gap:8px;}
+.draft-bar-send{background:white;color:var(--violet);padding:7px 16px;border-radius:var(--rp);font-size:12px;font-weight:700;border:none;cursor:pointer;transition:opacity .15s;}
+.draft-bar-send:hover{opacity:.9;}
+.draft-bar-edit{background:rgba(255,255,255,.15);color:white;padding:7px 16px;border-radius:var(--rp);font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,.25);cursor:pointer;}
+
+.complete-upsell{
+  background:linear-gradient(135deg,#1A1040,#2D1B69);
+  border-radius:var(--rm);padding:14px 18px;margin-top:10px;
+  display:flex;align-items:center;gap:14px;
+}
+.complete-upsell-text{font-size:12.5px;color:rgba(255,255,255,.8);flex:1;line-height:1.5;}
+.complete-upsell-btn{background:white;color:var(--violet);padding:7px 14px;border-radius:var(--rp);font-size:12px;font-weight:700;border:none;cursor:pointer;white-space:nowrap;flex-shrink:0;}
+
+/* Animations */
+@keyframes fu{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.anim>*{animation:fu .32s ease both}
+.anim>*:nth-child(1){animation-delay:.00s}
+.anim>*:nth-child(2){animation-delay:.05s}
+.anim>*:nth-child(3){animation-delay:.09s}
+.anim>*:nth-child(4){animation-delay:.13s}
+.anim>*:nth-child(5){animation-delay:.17s}
+.anim>*:nth-child(6){animation-delay:.21s}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:var(--b);border-radius:2px}
+</style>
+</head>
+<body>
+<div class="chrome">
+
+<!-- ══ PRESENTER BAR ══ -->
+<div class="pbar">
+  <div class="pb-logo">
+    <div class="pb-logo-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></div>
+    CareCompass
+  </div>
+  <div class="pb-sep"></div>
+  <span class="pb-lbl">7 Screens</span>
+  <div class="tabs">
+    <button class="tab on" onclick="go(0,this)"><span class="tab-n">1</span>Welcome</button>
+    <button class="tab" onclick="go(1,this)"><span class="tab-n">2</span>Dashboard</button>
+    <button class="tab" onclick="go(2,this)"><span class="tab-n">3</span>Medications</button>
+    <button class="tab" onclick="go(3,this)"><span class="tab-n">4</span>Records &amp; Calendar</button>
+    <button class="tab ai-tab" onclick="go(4,this)"><span class="tab-n">5</span>AI Analyst</button>
+    <button class="tab" onclick="go(6,this)"><span class="tab-n">6</span>Messages <span class="tab-new">NEW</span></button>
+    <button class="tab" onclick="go(5,this)"><span class="tab-n">7</span>Pricing</button>
+  </div>
+</div>
+
+<div class="area">
+
+<!-- ════ SCREEN 1: WELCOME ════ -->
+<div class="sp on" id="s0">
+  <div style="display:flex;height:100%;min-height:520px;background:var(--navy);">
+    <div style="flex:1;padding:48px 60px;display:flex;flex-direction:column;justify-content:center;">
+      <div style="display:flex;align-items:center;gap:9px;margin-bottom:44px;"><div style="width:36px;height:36px;background:var(--teal);border-radius:11px;display:flex;align-items:center;justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></div><span style="font-family:'Fraunces',serif;font-size:18px;font-weight:600;color:white;">CareCompass</span></div>
+      <h1 style="font-family:'Fraunces',serif;font-size:44px;font-weight:500;color:white;line-height:1.1;margin-bottom:16px;">Home healthcare,<br><em style="font-style:italic;color:var(--teal-l);">finally organized.</em></h1>
+      <p style="font-size:15px;color:rgba(255,255,255,.6);line-height:1.65;max-width:420px;margin-bottom:32px;">One dashboard for every medication, every provider, every record — and an AI that reads it all, connects the dots, and tells you what to ask.</p>
+      <div style="display:flex;flex-direction:column;gap:11px;margin-bottom:40px;">
+        <div style="display:flex;align-items:center;gap:11px;font-size:13px;color:rgba(255,255,255,.72);"><div style="width:26px;height:26px;background:rgba(26,158,143,.2);border:1px solid rgba(26,158,143,.4);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;">💊</div>17 medications with automated refill alerts</div>
+        <div style="display:flex;align-items:center;gap:11px;font-size:13px;color:rgba(255,255,255,.72);"><div style="width:26px;height:26px;background:rgba(26,158,143,.2);border:1px solid rgba(26,158,143,.4);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;">🏥</div>Medical records from every hospital, unified</div>
+        <div style="display:flex;align-items:center;gap:11px;font-size:13px;color:rgba(255,255,255,.72);"><div style="width:26px;height:26px;background:rgba(108,92,231,.2);border:1px solid rgba(108,92,231,.4);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;">🧠</div><strong style="color:white;">AI reads all records & generates appointment prep questions</strong></div>
+        <div style="display:flex;align-items:center;gap:11px;font-size:13px;color:rgba(255,255,255,.72);"><div style="width:26px;height:26px;background:rgba(108,92,231,.2);border:1px solid rgba(108,92,231,.4);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;">💬</div><strong style="color:white;">MyChart messages analyzed — flags action items, drafts replies</strong></div>
+        <div style="display:flex;align-items:center;gap:11px;font-size:13px;color:rgba(255,255,255,.72);"><div style="width:26px;height:26px;background:rgba(255,107,107,.2);border:1px solid rgba(255,107,107,.3);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;">⚡</div><strong style="color:white;">Cross-provider contradiction detection</strong></div>
+        <div style="display:flex;align-items:center;gap:11px;font-size:13px;color:rgba(255,255,255,.72);"><div style="width:26px;height:26px;background:rgba(26,158,143,.2);border:1px solid rgba(26,158,143,.4);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;">👨‍👩‍👧</div>Family circle access · HIPAA compliant</div>
+      </div>
+      <div style="display:flex;gap:14px;align-items:center;">
+        <button class="btn btp blg" onclick="go(1,document.querySelectorAll('.tab')[1])">Start 10-Day Free Trial <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+        <span style="font-size:12px;color:rgba(255,255,255,.38);">No credit card required</span>
+      </div>
+    </div>
+    <div style="width:400px;background:white;padding:48px 40px;display:flex;flex-direction:column;justify-content:center;flex-shrink:0;">
+      <div style="font-family:'Fraunces',serif;font-size:24px;font-weight:600;color:var(--navy);margin-bottom:5px;">Create your account</div>
+      <div style="font-size:13px;color:var(--t3);margin-bottom:26px;">10-day free trial — every feature unlocked</div>
+      <button class="soc"><svg width="16" height="16" viewBox="0 0 18 18"><path d="M16.51 8H8.98v3h4.3c-.18 1-.74 1.48-1.6 2.04v2.01h2.6a7.8 7.8 0 002.38-5.88c0-.57-.05-.66-.15-1.18z" fill="#4285F4"/><path d="M8.98 17c2.16 0 3.97-.72 5.3-1.94l-2.6-2a4.8 4.8 0 01-7.18-2.54H1.83v2.07A8 8 0 008.98 17z" fill="#34A853"/><path d="M4.5 10.52a4.8 4.8 0 010-3.04V5.41H1.83a8 8 0 000 7.18l2.67-2.07z" fill="#FBBC05"/><path d="M8.98 4.18c1.17 0 2.23.4 3.06 1.2l2.3-2.3A8 8 0 001.83 5.4L4.5 7.49a4.77 4.77 0 014.48-3.3z" fill="#EA4335"/></svg>Continue with Google</button>
+      <button class="soc"><svg width="16" height="16" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>Continue with Facebook</button>
+      <div class="for"><span>or sign up with email</span></div>
+      <div class="fg"><label class="fl">Full Name</label><input class="fi2" type="text" placeholder="Marc Mancuso"></div>
+      <div class="fg"><label class="fl">Email Address</label><input class="fi2" type="email" placeholder="marc@email.com"></div>
+      <div class="fg"><label class="fl">Password</label><input class="fi2" type="password" placeholder="Create a secure password"></div>
+      <button class="btn btp bfw" style="padding:12px;font-size:13.5px;margin-top:4px;" onclick="go(1,document.querySelectorAll('.tab')[1])">Create Free Account →</button>
+      <p style="font-size:10.5px;color:var(--t3);text-align:center;margin-top:12px;line-height:1.55;">By creating an account you agree to our <a href="#" style="color:var(--teal);">Terms</a> and <a href="#" style="color:var(--teal);">Privacy Policy</a>. HIPAA protected · Data never sold.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════ SCREEN 2: DASHBOARD ════ -->
+<div class="sp" id="s1">
+  <div class="app">
+    <nav class="sb">
+      <div class="sb-l"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></div>
+      <button class="ni on" title="Dashboard"><svg fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
+      <button class="ni" title="Medications" onclick="go(2,document.querySelectorAll('.tab')[2])"><div class="nb"></div><svg fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg></button>
+      <button class="ni" title="Records" onclick="go(3,document.querySelectorAll('.tab')[3])"><svg fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></button>
+      <button class="ni" style="color:rgba(255,255,255,.5);" title="AI Analyst" onclick="go(4,document.querySelectorAll('.tab')[4])"><div class="nb-v"></div><svg fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg></button>
+      <button class="ni" style="color:rgba(255,255,255,.5);" title="Messages" onclick="go(6,document.querySelectorAll('.tab')[5])"><svg fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-3 3v-3z"/></svg></button>
+      <button class="ni" title="Pricing" onclick="go(5,document.querySelectorAll('.tab')[6])"><svg fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg></button>
+      <div class="sb-sp"></div><div class="sb-av">MJ</div>
+    </nav>
+    <div class="main">
+      <div class="tb"><span class="tbt">Dashboard</span><div class="tbp"><div class="tba">JM</div><div><div class="pn">Jean A. Mancuso</div><div class="ps3">POA: Marc Mancuso · 77 yrs</div></div></div><div class="bell"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg><div class="dot"></div></div></div>
+      <div class="inner anim">
+        <div><div class="ph">Good morning, Marc</div><div class="ps">Wednesday, March 4, 2026 · Jean's care summary</div></div>
+        <!-- AI Intelligence Banner -->
+        <div style="background:linear-gradient(135deg,#1A1040,#2D1B69);border-radius:var(--rm);padding:16px 20px;margin-bottom:18px;display:flex;align-items:center;gap:14px;cursor:pointer;" onclick="go(4,document.querySelectorAll('.tab')[4])">
+          <div style="width:38px;height:38px;background:linear-gradient(135deg,var(--violet),#9B8FF0);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;box-shadow:0 0 12px rgba(108,92,231,.4);">🧠</div>
+          <div style="flex:1;">
+            <div style="font-weight:700;font-size:13px;color:white;margin-bottom:3px;">3 new AI insights from Jean's records</div>
+            <div style="font-size:12px;color:rgba(255,255,255,.55);">Contradiction detected between Dr. Zipin and Dr. Drucker notes · Mar 3 appointment prep ready</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--violet);background:var(--violet-p);padding:6px 12px;border-radius:var(--rp);white-space:nowrap;">View Analysis <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+        </div>
+        <div class="g4" style="margin-bottom:18px;">
+          <div class="st r"><div class="sv2">8</div><div class="sl2">Days — Lovenox refill</div></div>
+          <div class="st t"><div class="sv2">17</div><div class="sl2">Active medications</div></div>
+          <div class="st a"><div class="sv2">5</div><div class="sl2">Upcoming appointments</div></div>
+          <div class="st v"><div class="sv2">3</div><div class="sl2">AI insights pending</div></div>
+        </div>
+        <div style="margin-bottom:18px;">
+          <div class="sl">Active Alerts</div>
+          <div class="al r"><div class="al-ic">⚠️</div><div style="flex:1"><div class="al-tt">Lovenox Refill: 8 Days Remaining — Order Now</div><div class="al-bd">Enoxaparin 40mg is Jean's critical anticoagulation medication. Missing even one dose risks stroke recurrence.</div><button class="al-btn">Order Refill via OptumRx →</button></div></div>
+          <div class="al v"><div class="al-ic">🧠</div><div style="flex:1"><div class="al-tt">AI Detected: Conflicting Anticoagulation Instructions Across Providers</div><div class="al-bd">Dr. Zipin's Dec 25 consult note references warfarin transition criteria that differ from Dr. Drucker's Jan 8 cardiology note on INR targets. Recommend clarification at Mar 3 appointment.</div><button class="al-btn" onclick="go(4,document.querySelectorAll('.tab')[4])">View AI Analysis →</button></div></div>
+          <div class="al a"><div class="al-ic">📋</div><div style="flex:1"><div class="al-tt">Appointment Prep Ready — Dr. Zipin, Mar 3</div><div class="al-bd">AI has generated 6 provider-specific questions for the hematology follow-up based on Jean's records and active issues.</div><button class="al-btn" onclick="go(4,document.querySelectorAll('.tab')[4])">View Questions →</button></div></div>
+        </div>
+        <div class="g2" style="gap:16px;align-items:start;">
+          <div class="card">
+            <div class="wh">Today's Schedule <a onclick="go(2,document.querySelectorAll('.tab')[2])">View all meds</a></div>
+            <div class="ts"><div class="tsl">6 AM</div><div class="tsm"><span class="tsp" style="background:rgba(155,89,182,.08);border-color:rgba(155,89,182,.25);color:#7D3C98;">💊 Levothyroxine 37.5mcg</span></div></div>
+            <div class="ts"><div class="tsl">8 AM</div><div class="tsm"><span class="tsp" style="background:var(--red-p);border-color:rgba(217,79,69,.25);color:var(--red);">💉 Lovenox 40mg</span><span class="tsp" style="background:rgba(231,76,60,.08);border-color:rgba(231,76,60,.25);color:#C0392B;">💊 Letrozole 2.5mg</span><span class="tsp" style="background:rgba(241,196,15,.1);border-color:rgba(241,196,15,.3);color:#B7770D;">💊 Diltiazem 120mg</span><span class="tsp" style="background:var(--teal-p);border-color:rgba(26,158,143,.3);color:var(--teal);">+6 more</span></div></div>
+            <div class="ts"><div class="tsl">8 PM</div><div class="tsm"><span class="tsp" style="background:var(--red-p);border-color:rgba(217,79,69,.25);color:var(--red);">💉 Lovenox 40mg</span><span class="tsp" style="background:var(--teal-p);border-color:rgba(26,158,143,.3);color:var(--teal);">💊 Hiprex 1g</span></div></div>
+            <div class="ts"><div class="tsl">9 PM</div><div class="tsm"><span class="tsp" style="background:rgba(41,128,185,.08);border-color:rgba(41,128,185,.25);color:#1A5276;">💊 Metoprolol</span><span class="tsp" style="background:rgba(39,174,96,.08);border-color:rgba(39,174,96,.25);color:#1E8449;">💊 Atorvastatin</span><span class="tsp" style="background:rgba(108,92,231,.08);border-color:rgba(108,92,231,.25);color:#5C3FC9;">💊 Melatonin</span></div></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div class="card">
+              <div class="wh">Upcoming Appointments <a onclick="go(3,document.querySelectorAll('.tab')[3])">View all</a></div>
+              <div class="ap"><div class="ab u"><div class="ad">3</div><div class="am">Mar</div></div><div style="flex:1"><div class="at">Dr. Zipin — Hematology</div><div class="apr">Doylestown Hospital · 10:30 AM</div><div style="font-size:11px;color:var(--violet);font-weight:500;margin-top:3px;">🧠 6 AI prep questions ready</div></div><span class="tag tv">Prep Ready</span></div>
+              <div class="ap"><div class="ab"><div class="ad">12</div><div class="am">Mar</div></div><div style="flex:1"><div class="at">Dr. Hower — PCP</div><div class="apr">Capital Health · 2:00 PM</div></div><span class="tag tn">PCP</span></div>
+              <div class="ap"><div class="ab"><div class="ad">20</div><div class="am">Mar</div></div><div style="flex:1"><div class="at">Dr. Drucker — Cardiology</div><div class="apr">Capital Health · 11:00 AM</div></div><span class="tag tn">Cardiology</span></div>
+            </div>
+            <div class="card">
+              <div class="wh">Critical Documents</div>
+              <div class="dc2"><div class="dc2-ic" style="background:var(--red-p);">📋</div><div><div class="dc2-n">Living Will &amp; Advance Directives</div><div class="dc2-t">Legal · 2022 · <span style="color:var(--green);font-weight:600;">On file</span></div></div><svg style="margin-left:auto;color:var(--t3);" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+              <div class="dc2"><div class="dc2-ic" style="background:var(--violet-p);">🧠</div><div><div class="dc2-n">Moss Rehab Discharge Summary</div><div class="dc2-t">Jan 15, 2026 · <span style="color:var(--violet);font-weight:600;">AI analyzed</span></div></div><svg style="margin-left:auto;color:var(--t3);" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+              <div class="dc2"><div class="dc2-ic" style="background:var(--teal-p);">🛡️</div><div><div class="dc2-n">IBX Insurance Card 2026</div><div class="dc2-t">Insurance · <span style="color:var(--green);font-weight:600;">Current</span></div></div><svg style="margin-left:auto;color:var(--t3);" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ SCREEN 3: MEDICATIONS ════ -->
+<div class="sp" id="s2">
+  <div class="app">
+    <nav class="sb">
+      <div class="sb-l"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></div>
+      <button class="ni" onclick="go(1,document.querySelectorAll('.tab')[1])"><svg fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
+      <button class="ni on"><div class="nb"></div><svg fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg></button>
+      <button class="ni" onclick="go(3,document.querySelectorAll('.tab')[3])"><svg fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></button>
+      <button class="ni" style="color:rgba(255,255,255,.5);" onclick="go(4,document.querySelectorAll('.tab')[4])"><div class="nb-v"></div><svg fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg></button>
+      <button class="ni" style="color:rgba(255,255,255,.5);" onclick="go(6,document.querySelectorAll('.tab')[5])"><svg fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-3 3v-3z"/></svg></button>
+      <button class="ni" onclick="go(5,document.querySelectorAll('.tab')[6])"><svg fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg></button>
+      <div class="sb-sp"></div><div class="sb-av">MJ</div>
+    </nav>
+    <div class="main">
+      <div class="tb"><span class="tbt">Medications</span><div class="tbp"><div class="tba">JM</div><div><div class="pn">Jean A. Mancuso</div><div class="ps3">POA: Marc Mancuso · 77 yrs</div></div></div><div class="bell"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg><div class="dot"></div></div></div>
+      <div class="inner anim">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;"><div><div class="ph">Medications</div><div class="ps">17 active · Last updated Jan 15, 2026 — Moss Rehab discharge</div></div><button class="btn btp bsm">+ Add Medication</button></div>
+        <div class="card" style="margin-bottom:16px;">
+          <div class="wh" style="margin-bottom:16px;">Refill Countdown <span class="tag tr" style="font-size:10px;">2 Critical</span></div>
+          <div class="rb"><div class="rbh"><span style="font-weight:600;">Enoxaparin (Lovenox) 40mg</span><span style="color:var(--red);font-weight:700;">8 days — CRITICAL</span></div><div class="rbt"><div class="rbf" style="width:21%;background:var(--red);"></div></div></div>
+          <div class="rb"><div class="rbh"><span style="font-weight:600;">Prednisone (tapering)</span><span style="color:var(--amber);font-weight:600;">5 days</span></div><div class="rbt"><div class="rbf" style="width:13%;background:var(--amber);"></div></div></div>
+          <div class="rb"><div class="rbh"><span style="font-weight:600;">Duo-Neb Nebulizer</span><span style="color:var(--amber);font-weight:600;">10 days</span></div><div class="rbt"><div class="rbf" style="width:26%;background:var(--amber);"></div></div></div>
+          <div class="rb"><div class="rbh"><span style="font-weight:600;">Letrozole 2.5mg</span><span style="color:var(--t3);">15 days</span></div><div class="rbt"><div class="rbf" style="width:40%;background:#95a5a6;"></div></div></div>
+          <div class="rb" style="margin-bottom:0"><div class="rbh"><span style="font-weight:600;">Levothyroxine 37.5mcg</span><span style="color:var(--t3);">18 days</span></div><div class="rbt"><div class="rbf" style="width:48%;background:var(--teal);"></div></div></div>
+        </div>
+        <div class="g2" style="gap:14px;align-items:start;">
+          <div class="card">
+            <div class="wh">Critical Medications <span class="tag tr" style="font-size:10px;">Monitor</span></div>
+            <div class="mi"><div class="mi-ic" style="background:rgba(217,79,69,.1);">💉</div><div style="flex:1"><div class="mn">Enoxaparin (Lovenox)</div><div class="md">40mg subQ · Every 12h · Stroke prevention</div></div><span class="mb rf">8d!</span></div>
+            <div class="mi"><div class="mi-ic" style="background:rgba(231,76,60,.08);">💊</div><div style="flex:1"><div class="mn">Letrozole 2.5mg</div><div class="md">Daily · Breast cancer — hormonal agent</div></div><span class="mb c">Critical</span></div>
+            <div class="mi"><div class="mi-ic" style="background:rgba(241,196,15,.1);">💊</div><div style="flex:1"><div class="mn">Diltiazem CD (Cardizem)</div><div class="md">120mg · Daily · A-fib rate control</div></div><span class="mb ok">22d</span></div>
+            <div class="mi"><div class="mi-ic" style="background:rgba(155,89,182,.1);">💊</div><div style="flex:1"><div class="mn">Levothyroxine (Synthroid)</div><div class="md">37.5mcg · 6:00 AM · Hypothyroidism</div></div><span class="mb ok">18d</span></div>
+            <div class="mi"><div class="mi-ic" style="background:rgba(41,128,185,.1);">💊</div><div style="flex:1"><div class="mn">Metoprolol Succinate XL</div><div class="md">25mg · Nightly · Heart rate</div></div><span class="mb ok">25d</span></div>
+          </div>
+          <div class="card">
+            <div class="wh">Supporting Medications</div>
+            <div class="mi"><div class="mi-ic" style="background:rgba(39,174,96,.1);">💊</div><div style="flex:1"><div class="mn">Atorvastatin (Lipitor)</div><div class="md">40mg · Nightly · Cholesterol</div></div><span class="mb ok">25d</span></div>
+            <div class="mi"><div class="mi-ic" style="background:rgba(22,160,133,.1);">💊</div><div style="flex:1"><div class="mn">Pantoprazole (Protonix)</div><div class="md">40mg · 7:30 AM · GI protection</div></div><span class="mb ok">20d</span></div>
+            <div class="mi"><div class="mi-ic" style="background:rgba(142,68,173,.1);">💊</div><div style="flex:1"><div class="mn">Methenamine (Hiprex)</div><div class="md">1g · Twice daily · UTI prevention</div></div><span class="mb ok">12d</span></div>
+            <div class="mi"><div class="mi-ic" style="background:rgba(211,84,0,.1);">💊</div><div style="flex:1"><div class="mn">Prednisone (tapering)</div><div class="md">5mg · With breakfast · Pneumonia</div></div><span class="mb rf">5d!</span></div>
+            <div class="mi"><div class="mi-ic" style="background:rgba(52,152,219,.1);">💨</div><div style="flex:1"><div class="mn">Breo Ellipta</div><div class="md">100-25mcg · 1 puff daily</div></div><span class="mb ok">20d</span></div>
+            <div class="mi"><div class="mi-ic" style="background:rgba(52,152,219,.1);">💨</div><div style="flex:1"><div class="mn">Duo-Neb Nebulizer</div><div class="md">3mL · 3× daily</div></div><span class="mb rf">10d</span></div>
+            <div class="mi"><div class="mi-ic" style="background:rgba(108,92,231,.1);">💊</div><div style="flex:1"><div class="mn">Melatonin 10mg</div><div class="md">Nightly · Sleep</div></div><span class="mb ok">28d</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ SCREEN 4: RECORDS & CALENDAR ════ -->
+<div class="sp" id="s3">
+  <div class="app">
+    <nav class="sb">
+      <div class="sb-l"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></div>
+      <button class="ni" onclick="go(1,document.querySelectorAll('.tab')[1])"><svg fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
+      <button class="ni" onclick="go(2,document.querySelectorAll('.tab')[2])"><div class="nb"></div><svg fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg></button>
+      <button class="ni on"><svg fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></button>
+      <button class="ni" style="color:rgba(255,255,255,.5);" onclick="go(4,document.querySelectorAll('.tab')[4])"><div class="nb-v"></div><svg fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg></button>
+      <button class="ni" style="color:rgba(255,255,255,.5);" onclick="go(6,document.querySelectorAll('.tab')[5])"><svg fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-3 3v-3z"/></svg></button>
+      <button class="ni" onclick="go(5,document.querySelectorAll('.tab')[6])"><svg fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg></button>
+      <div class="sb-sp"></div><div class="sb-av">MJ</div>
+    </nav>
+    <div class="main">
+      <div class="tb"><span class="tbt">Records &amp; Calendar</span><div class="tbp"><div class="tba">JM</div><div><div class="pn">Jean A. Mancuso</div><div class="ps3">POA: Marc Mancuso</div></div></div><div class="bell"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg><div class="dot"></div></div></div>
+      <div class="inner anim">
+        <div class="g2" style="gap:18px;align-items:start;">
+          <div>
+            <div class="ph" style="font-size:19px;">Medical Records</div>
+            <div class="ps" style="margin-bottom:14px;">Unified portal access · Tap any record for AI analysis</div>
+            <div class="sl">Connected Portals</div>
+            <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:20px;">
+              <div class="pt"><div class="pl" style="background:#003087;">J</div><div style="flex:1"><div style="font-weight:700;font-size:13px;">MyJeffersonHealth</div><div style="font-size:11px;color:var(--t3);">Jefferson / Moss Rehab · Dr. Van Why</div><div class="ps2 cn"><div class="sd"></div>Synced · 24 notes, 3 AI analyzed</div></div><button class="btn btn-v bsm" onclick="go(4,document.querySelectorAll('.tab')[4])">🧠 Analyze</button></div>
+              <div class="pt"><div class="pl" style="background:#005b8e;">D</div><div style="flex:1"><div style="font-weight:700;font-size:13px;">Doylestown Hospital</div><div style="font-size:11px;color:var(--t3);">Dr. Zipin — Hematology</div><div class="ps2 cn"><div class="sd"></div>Synced · 2 notes, 2 AI analyzed</div></div><button class="btn btn-v bsm" onclick="go(4,document.querySelectorAll('.tab')[4])">🧠 Analyze</button></div>
+              <div class="pt" style="border-style:dashed;opacity:.72;"><div class="pl" style="background:#0066CC;">C</div><div style="flex:1"><div style="font-weight:700;font-size:13px;">Capital Health MyChart</div><div style="font-size:11px;color:var(--t3);">Dr. Hower (PCP) · Dr. Drucker (Cardio)</div><div class="ps2 dc"><div class="sd"></div>Not connected — AI cannot analyze</div></div><button class="btn btp bsm">Connect</button></div>
+              <div class="pt" style="border-style:dashed;opacity:.72;"><div class="pl" style="background:#8b0000;">F</div><div style="flex:1"><div style="font-weight:700;font-size:13px;">Fox Chase Cancer Center</div><div style="font-size:11px;color:var(--t3);">Oncology — Letrozole maintenance</div><div class="ps2 dc"><div class="sd"></div>Not connected — AI cannot analyze</div></div><button class="btn btp bsm">Connect</button></div>
+            </div>
+            <div class="sl">Care Team</div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div class="card" style="padding:12px 14px;display:flex;gap:11px;align-items:center;"><div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--teal),var(--teal-l));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:12px;flex-shrink:0;">AH</div><div style="flex:1"><div style="font-weight:700;font-size:12.5px;">Dr. Allison Hower</div><div style="font-size:11px;color:var(--teal);">Primary Care · Capital Health</div></div><button class="btn bto bsm">Message</button></div>
+              <div class="card" style="padding:12px 14px;display:flex;gap:11px;align-items:center;"><div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#7B3FA0,#9B59B6);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:12px;flex-shrink:0;">HZ</div><div style="flex:1"><div style="font-weight:700;font-size:12.5px;">Dr. Howard S. Zipin</div><div style="font-size:11px;color:var(--teal);">Hematology · Doylestown Hospital</div></div><button class="btn bto bsm">Message</button></div>
+              <div class="card" style="padding:12px 14px;display:flex;gap:11px;align-items:center;"><div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#1A6B9E,#2196F3);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:12px;flex-shrink:0;">DD</div><div style="flex:1"><div style="font-weight:700;font-size:12.5px;">Dr. Drucker — Cardiology</div><div style="font-size:11px;color:var(--teal);">Capital Health</div></div><button class="btn bto bsm">Message</button></div>
+            </div>
+          </div>
+          <div>
+            <div class="ph" style="font-size:19px;">Appointments</div>
+            <div class="ps" style="margin-bottom:14px;">Feb–Apr 2026 · AI prep auto-generates 48h before each visit</div>
+            <div class="card">
+              <div class="ap"><div class="ab u"><div class="ad">3</div><div class="am">Mar</div></div><div style="flex:1"><div class="at">Dr. Zipin — Hematology</div><div class="apr">Doylestown · 10:30 AM</div><div style="font-size:11px;color:var(--violet);font-weight:600;margin-top:3px;">🧠 6 AI-generated prep questions ready</div></div><div style="display:flex;flex-direction:column;gap:5px;align-items:flex-end;"><span class="tag tr">Urgent</span><button class="btn btn-v bsm" style="font-size:10px;padding:4px 10px;" onclick="go(4,document.querySelectorAll('.tab')[4])">View Prep</button></div></div>
+              <div class="ap"><div class="ab"><div class="ad">12</div><div class="am">Mar</div></div><div style="flex:1"><div class="at">Dr. Hower — PCP Check-in</div><div class="apr">Capital Health · 2:00 PM</div><div style="font-size:11px;color:var(--t3);margin-top:3px;">Prep generates Mar 10</div></div><span class="tag tn">PCP</span></div>
+              <div class="ap"><div class="ab"><div class="ad">20</div><div class="am">Mar</div></div><div style="flex:1"><div class="at">Dr. Drucker — Cardiology</div><div class="apr">Capital Health · 11:00 AM</div><div style="font-size:11px;color:var(--t3);margin-top:3px;">Prep generates Mar 18</div></div><span class="tag tn">Cardiology</span></div>
+              <div class="ap"><div class="ab"><div class="ad">2</div><div class="am">Apr</div></div><div style="flex:1"><div class="at">Fox Chase — Oncology</div><div class="apr">Fox Chase · 9:00 AM</div><div style="font-size:11px;color:var(--t3);margin-top:3px;">No Ibrance reintroduction</div></div><span class="tag" style="background:rgba(139,0,0,.08);color:#8B0000;">Oncology</span></div>
+              <div style="margin-top:12px;text-align:center;"><button class="btn bto bsm">+ Add Appointment</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ SCREEN 5: AI ANALYST ════ -->
+<div class="sp" id="s4">
+  <div class="app">
+    <nav class="sb">
+      <div class="sb-l"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></div>
+      <button class="ni" onclick="go(1,document.querySelectorAll('.tab')[1])"><svg fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
+      <button class="ni" onclick="go(2,document.querySelectorAll('.tab')[2])"><div class="nb"></div><svg fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg></button>
+      <button class="ni" onclick="go(3,document.querySelectorAll('.tab')[3])"><svg fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></button>
+      <button class="ni on-v"><div class="nb-v"></div><svg fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg></button>
+      <button class="ni" style="color:rgba(255,255,255,.5);" onclick="go(6,document.querySelectorAll('.tab')[5])"><svg fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-3 3v-3z"/></svg></button>
+      <button class="ni" onclick="go(5,document.querySelectorAll('.tab')[6])"><svg fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg></button>
+      <div class="sb-sp"></div><div class="sb-av">MJ</div>
+    </nav>
+    <div class="main" style="overflow:hidden;display:flex;flex-direction:column;">
+      <div class="tb"><span class="tbt">AI Analyst</span><div class="tbp"><div class="tba">JM</div><div><div class="pn">Jean A. Mancuso</div><div class="ps3">POA: Marc Mancuso</div></div></div><div style="display:inline-flex;align-items:center;gap:6px;background:var(--violet-p);border:1px solid rgba(108,92,231,.2);border-radius:var(--rp);padding:5px 13px;font-size:11.5px;font-weight:600;color:var(--violet);"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>HIPAA Secured · Claude AI</div></div>
+  <div class="ai-shell" style="flex:1;min-height:0;">
+    <!-- Left intelligence sidebar -->
+    <div class="ai-left">
+      <div class="ai-left-header">
+        <div class="ai-logo-row">
+          <div class="ai-orb"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg></div>
+          <div><div class="ai-name">CareCompass AI</div><div class="ai-sub">Powered by Claude · HIPAA compliant</div></div>
+        </div>
+        <div class="ai-tabs">
+          <button class="ai-tab on" onclick="setAiTab('insights',this)">Insights</button>
+          <button class="ai-tab" onclick="setAiTab('prep',this)">Appt Prep</button>
+        </div>
+      </div>
+      <div class="ai-feed" id="ai-feed">
+        <!-- Insights feed -->
+        <div class="ai-feed-panel" id="feed-insights">
+          <div style="font-size:10px;font-weight:600;color:rgba(255,255,255,.25);text-transform:uppercase;letter-spacing:.08em;padding:4px 0 8px;">3 active findings · Updated today</div>
+          <div class="intel-card active" onclick="showInsight('contra')">
+            <div class="ic-type contra"><div class="ic-dot"></div>Contradiction</div>
+            <div class="ic-title">Conflicting anticoagulation targets — Zipin vs. Drucker</div>
+            <div class="ic-body">Different INR target ranges documented across two providers</div>
+            <div class="ic-source">Sources: Dr. Zipin 12/25 · Dr. Drucker 1/8</div>
+          </div>
+          <div class="intel-card" onclick="showInsight('aphasia')">
+            <div class="ic-type insight"><div class="ic-dot"></div>Clinical Insight</div>
+            <div class="ic-title">Aphasia severity inconsistently documented across rehab notes</div>
+            <div class="ic-body">PT, OT, and speech therapy notes show differing severity assessments</div>
+            <div class="ic-source">Sources: Moss Rehab notes 1/7–1/15</div>
+          </div>
+          <div class="intel-card" onclick="showInsight('gap')">
+            <div class="ic-type action"><div class="ic-dot"></div>Care Gap</div>
+            <div class="ic-title">Hypercoagulability testing ordered — no results documented</div>
+            <div class="ic-body">Dr. Zipin ordered testing 12/25. Results not found in any connected portal</div>
+            <div class="ic-source">Sources: Dr. Zipin consult 12/25</div>
+          </div>
+        </div>
+        <!-- Prep feed -->
+        <div class="ai-feed-panel" id="feed-prep" style="display:none;">
+          <div style="font-size:10px;font-weight:600;color:rgba(255,255,255,.25);text-transform:uppercase;letter-spacing:.08em;padding:4px 0 8px;">Upcoming appointments</div>
+          <div class="intel-card active" onclick="showPrep('zipin')">
+            <div class="ic-type prep"><div class="ic-dot"></div>Ready Now</div>
+            <div class="ic-title">Dr. Zipin — Hematology</div>
+            <div class="ic-body">March 3 · 10:30 AM · 6 questions generated</div>
+          </div>
+          <div class="intel-card" onclick="showPrep('hower')">
+            <div class="ic-type prep" style="color:rgba(255,255,255,.3);"><div class="ic-dot" style="background:rgba(255,255,255,.2);"></div>Generates Mar 10</div>
+            <div class="ic-title">Dr. Hower — PCP</div>
+            <div class="ic-body">March 12 · 2:00 PM</div>
+          </div>
+          <div class="intel-card" onclick="showPrep('drucker')">
+            <div class="ic-type prep" style="color:rgba(255,255,255,.3);"><div class="ic-dot" style="background:rgba(255,255,255,.2);"></div>Generates Mar 18</div>
+            <div class="ic-title">Dr. Drucker — Cardiology</div>
+            <div class="ic-body">March 20 · 11:00 AM</div>
+          </div>
+        </div>
+        <!-- Messages feed -->
+        <div class="ai-feed-panel" id="feed-messages" style="display:none;">
+          <div style="font-size:10px;font-weight:600;color:rgba(255,255,255,.25);text-transform:uppercase;letter-spacing:.08em;padding:4px 0 8px;">MyChart message threads</div>
+          <div class="intel-card active" onclick="showMsg('zipin')">
+            <div class="ic-type insight"><div class="ic-dot"></div>2 action items extracted</div>
+            <div class="ic-title">Dr. Zipin — Hematology</div>
+            <div class="ic-body">Last message Feb 28 · AI reply draft ready</div>
+          </div>
+          <div class="intel-card" onclick="showMsg('vw')">
+            <div class="ic-type action"><div class="ic-dot"></div>Follow-up needed</div>
+            <div class="ic-title">Dr. Van Why — Rehab/Physiatry</div>
+            <div class="ic-body">Discharge instructions · Home PT schedule unconfirmed</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right analysis panel -->
+    <div class="ai-right">
+      <div class="ai-right-header">
+        <div>
+          <div class="ai-right-title" id="ai-right-title">Records Analysis — Cross-Provider Contradiction</div>
+          <div class="ai-right-sub" id="ai-right-sub">Jean A. Mancuso · Analyzing notes from Dr. Zipin (12/25) and Dr. Drucker (1/8)</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <div style="display:inline-flex;align-items:center;gap:5px;background:var(--violet-p);border:1px solid rgba(108,92,231,.2);border-radius:var(--rp);padding:5px 11px;font-size:11px;font-weight:600;color:var(--violet);">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            HIPAA Secured
+          </div>
+          <button class="btn bto bsm">Export PDF</button>
+        </div>
+      </div>
+
+      <div class="ai-right-body">
+        <!-- Upload zone -->
+        <div class="upload-zone" style="margin-bottom:18px;">
+          <div class="upload-icon">📄</div>
+          <div class="upload-title">Drop records or therapy notes here to analyze</div>
+          <div class="upload-sub">Supports discharge summaries, visit notes, lab results, imaging reports · All major formats</div>
+        </div>
+
+        <!-- INSIGHTS PANEL -->
+        <div class="analysis-panel on" id="panel-contra">
+          <div class="contra-banner">
+            <div class="contra-pulse">⚡</div>
+            <div style="flex:1">
+              <div style="font-weight:700;font-size:14px;color:#FF6B6B;margin-bottom:5px;">Provider Contradiction Detected</div>
+              <div style="font-size:13px;color:rgba(255,255,255,.7);line-height:1.55;">Two providers have documented different INR target ranges for Jean's anticoagulation transition. This discrepancy should be reconciled before any medication change is made.</div>
+            </div>
+          </div>
+
+          <div class="insight-block">
+            <div class="ib-header">
+              <div class="ib-badge contra">⚡ CONTRADICTION</div>
+              <div class="ib-title">Conflicting INR Target Ranges Across Hematology and Cardiology</div>
+            </div>
+            <div class="ib-body">Dr. Zipin's December 25 consult note references a warfarin target INR of <strong>2.0–3.0</strong> for Jean's atrial fibrillation and post-stroke anticoagulation. Dr. Drucker's January 8 cardiology note references a target of <strong>2.5–3.5</strong> for the same indication, citing Jean's documented Eliquis failure and elevated stroke risk. These ranges overlap but are not identical, and neither note references the other provider's target. The higher range (Drucker) may be clinically appropriate given Jean's stroke history, but this requires explicit reconciliation between both providers before Lovenox transition.</div>
+            <div class="source-chips">
+              <div class="source-chip"><div class="source-chip-dot" style="background:#005b8e;"></div>Dr. Zipin Consult — Dec 25, 2025</div>
+              <div class="source-chip"><div class="source-chip-dot" style="background:#0066CC;"></div>Dr. Drucker Cardiology Note — Jan 8, 2026</div>
+            </div>
+            <div class="ib-action"><strong>Recommended action:</strong> At the March 3 Dr. Zipin appointment, ask him directly: <em>"Your December note references a 2.0–3.0 INR target, while Dr. Drucker's January note references 2.5–3.5. Which target range should we use, and has this been coordinated with cardiology?"</em></div>
+          </div>
+
+          <div class="insight-block">
+            <div class="ib-header">
+              <div class="ib-badge insight">💡 INSIGHT</div>
+              <div class="ib-title">Emotional Context Noted — Warfarin (Coumadin) Resistance</div>
+            </div>
+            <div class="ib-body">Across multiple family communications and discharge notes, Jean's documented resistance to warfarin is connected to her late husband's stroke while on the same medication. This emotional barrier is clinically significant and not documented in any provider's chart. Dr. Zipin's clinical recommendation for warfarin transition does not acknowledge this factor. The AI recommends ensuring this context reaches the clinical team before any transition discussion — it may affect compliance and should be addressed with sensitivity.</div>
+            <div class="source-chips">
+              <div class="source-chip"><div class="source-chip-dot" style="background:var(--violet);"></div>Care coordination notes (caregiver-entered)</div>
+              <div class="source-chip"><div class="source-chip-dot" style="background:#005b8e;"></div>Dr. Zipin Consult — Dec 25, 2025</div>
+            </div>
+            <div class="ib-action"><strong>Recommended action:</strong> Brief Dr. Zipin before or at the start of the March 3 appointment about Jean's emotional history with Coumadin. Frame the conversation around her husband's stroke to give the clinical team context for her likely resistance.</div>
+          </div>
+
+          <div class="insight-block">
+            <div class="ib-header">
+              <div class="ib-badge gap">🔍 CARE GAP</div>
+              <div class="ib-title">Hypercoagulability Panel — Ordered, No Results Found</div>
+            </div>
+            <div class="ib-body">Dr. Zipin's December 25 consult note documents an order for a hypercoagulability panel to rule out inherited or acquired clotting disorders. This testing is referenced as a prerequisite to finalizing the anticoagulation strategy. No results from this panel appear in any currently connected portal (Jefferson Health or Doylestown). Either the results have not been returned, were filed in a disconnected portal (Capital Health), or the order was not fulfilled. This gap should be resolved before the March 3 follow-up.</div>
+            <div class="source-chips">
+              <div class="source-chip"><div class="source-chip-dot" style="background:#005b8e;"></div>Dr. Zipin Consult — Dec 25, 2025</div>
+              <div class="source-chip"><div class="source-chip-dot" style="background:rgba(217,79,69,.6);"></div>No results found in any connected portal</div>
+            </div>
+            <div class="ib-action"><strong>Recommended action:</strong> Before March 3, contact Dr. Zipin's office and ask: <em>"Has the hypercoagulability panel from December come back? We don't see results in the portal — should we expect those before the appointment?"</em></div>
+          </div>
+        </div>
+
+        <!-- APPOINTMENT PREP PANEL — Zipin -->
+        <div class="analysis-panel" id="panel-prep-zipin">
+          <div class="prep-card">
+            <div class="prep-header">
+              <div class="prep-dr-ava" style="background:linear-gradient(135deg,#7B3FA0,#9B59B6);">HZ</div>
+              <div style="flex:1">
+                <div class="prep-dr-name">Dr. Howard S. Zipin</div>
+                <div class="prep-dr-spec">Hematology · Doylestown Hospital</div>
+              </div>
+              <div class="prep-date">
+                <div class="prep-date-num">3</div>
+                <div class="prep-date-mo">March 2026</div>
+              </div>
+            </div>
+            <div class="prep-urgency high">⚠️ High priority — anticoagulation transition decision expected at this visit. Be prepared for a medication change discussion.</div>
+            <div class="prep-questions">
+              <div class="pq-title">AI-Generated Questions — Based on Jean's Active Records</div>
+              <div class="pq-item">
+                <div class="pq-num">1</div>
+                <div>
+                  <div class="pq-text">Your December note references an INR target of 2.0–3.0, while Dr. Drucker's January cardiology note references 2.5–3.5. Which range is correct for Jean, and have you coordinated with cardiology on this?</div>
+                  <div class="pq-why">Source: Contradiction detected between Dr. Zipin 12/25 and Dr. Drucker 1/8 notes</div>
+                </div>
+                <span class="tag tr pq-tag">Critical</span>
+              </div>
+              <div class="pq-item">
+                <div class="pq-num">2</div>
+                <div>
+                  <div class="pq-text">Has the hypercoagulability panel ordered in December returned results? We don't see them in the portal. Do those results change the anticoagulation recommendation?</div>
+                  <div class="pq-why">Source: Care gap — panel ordered 12/25, no results in any connected portal</div>
+                </div>
+                <span class="tag tr pq-tag">Critical</span>
+              </div>
+              <div class="pq-item">
+                <div class="pq-num">3</div>
+                <div>
+                  <div class="pq-text">Jean has significant emotional resistance to warfarin connected to her late husband's stroke on the same medication. How do you recommend we address this with her, and does it affect your clinical approach?</div>
+                  <div class="pq-why">Source: Caregiver notes — documented emotional barrier not in provider chart</div>
+                </div>
+                <span class="tag ta pq-tag">Important</span>
+              </div>
+              <div class="pq-item">
+                <div class="pq-num">4</div>
+                <div>
+                  <div class="pq-text">Jean has aphasia and cannot drive, which makes frequent INR monitoring very difficult practically. What monitoring frequency is realistic, and are there home testing options covered by Independence Blue Cross?</div>
+                  <div class="pq-why">Source: Active diagnosis (aphasia) + discharge notes + insurance records</div>
+                </div>
+                <span class="tag ta pq-tag">Important</span>
+              </div>
+              <div class="pq-item">
+                <div class="pq-num">5</div>
+                <div>
+                  <div class="pq-text">Given that Jean failed Eliquis while compliant, and Xarelto, Pradaxa, and Savaysa were all ruled out, is warfarin the only remaining DOAC-class option? Has LMWH long-term been considered?</div>
+                  <div class="pq-why">Source: Dr. Zipin consult 12/25 — documented DOAC exclusion list</div>
+                </div>
+                <span class="tag tn pq-tag">Clinical</span>
+              </div>
+              <div class="pq-item">
+                <div class="pq-num">6</div>
+                <div>
+                  <div class="pq-text">What is the plan if Jean's INR is difficult to stabilize on warfarin? Is there a defined threshold at which we would reconsider continued Lovenox versus warfarin?</div>
+                  <div class="pq-why">Source: Standard follow-up given complexity of Jean's anticoagulation history</div>
+                </div>
+                <span class="tag tn pq-tag">Clinical</span>
+              </div>
+            </div>
+            <div class="prep-footer">
+              <button class="btn btp bsm">📄 Print / PDF</button>
+              <button class="btn bto bsm">📱 Send to Carolyn</button>
+              <button class="btn bto bsm">📋 Copy to Notes</button>
+              <span style="margin-left:auto;font-size:11.5px;color:var(--t3);">Auto-generated from 26 documents</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- APPOINTMENT PREP PANEL — Hower -->
+        <div class="analysis-panel" id="panel-prep-hower">
+          <div class="prep-card">
+            <div class="prep-header">
+              <div class="prep-dr-ava" style="background:linear-gradient(135deg,var(--teal),var(--teal-l));">AH</div>
+              <div style="flex:1"><div class="prep-dr-name">Dr. Allison Hower</div><div class="prep-dr-spec">Primary Care · Capital Health</div></div>
+              <div class="prep-date"><div class="prep-date-num">12</div><div class="prep-date-mo">March 2026</div></div>
+            </div>
+            <div class="prep-urgency med">📅 Prep generates automatically on March 10. Connect Capital Health MyChart now for more precise questions.</div>
+            <div class="prep-questions">
+              <div class="pq-title">Preview Questions — Based on Current Records</div>
+              <div class="pq-item"><div class="pq-num">1</div><div><div class="pq-text">Has the prednisone taper completed successfully? Are there any residual pulmonary concerns from the multifocal pneumonia?</div><div class="pq-why">Source: Discharge medication list — prednisone 5mg tapering, 5 days remaining as of Jan 15</div></div><span class="tag ta pq-tag">Important</span></div>
+              <div class="pq-item"><div class="pq-num">2</div><div><div class="pq-text">With Capital Health portal not connected, we may be missing recent notes. Can we confirm the full medication list is reconciled across all providers?</div><div class="pq-why">Source: Capital Health portal disconnected — no PCP notes available</div></div><span class="tag ta pq-tag">Important</span></div>
+              <div class="pq-item"><div class="pq-num">3</div><div><div class="pq-text" style="color:var(--t3);font-style:italic;">+ 3 more questions will generate when Capital Health portal is connected</div></div></div>
+            </div>
+            <div class="prep-footer"><button class="btn btp bsm">Connect Capital Health</button><span style="margin-left:auto;font-size:11.5px;color:var(--t3);">Full prep available Mar 10</span></div>
+          </div>
+        </div>
+
+        <!-- MESSAGE HUB PANEL — Zipin -->
+        <div class="analysis-panel" id="panel-msg-zipin">
+          <div class="msg-thread">
+            <div class="msg-thread-header">
+              <div class="msg-thread-ava" style="background:linear-gradient(135deg,#7B3FA0,#9B59B6);">HZ</div>
+              <div style="flex:1"><div class="msg-thread-name">Dr. Howard S. Zipin — Hematology</div><div class="msg-thread-portal">Via Doylestown Hospital MyChart · 3 messages</div></div>
+              <div class="msg-thread-analyzed"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>AI Analyzed</div>
+              <div class="msg-thread-unread">1 new</div>
+            </div>
+            <div class="msg-list">
+              <div class="msg-item">
+                <div class="msg-meta"><span class="msg-sender">Dr. Zipin's Office</span><span class="msg-date">Feb 28, 2026 · 2:14 PM</span></div>
+                <div class="msg-preview">Jean's Lovenox prescription has been renewed for 30 days. Please confirm she is continuing twice-daily injections as instructed. We will discuss transition at the March 3 appointment. Please bring a list of all current medications.</div>
+                <div class="ai-extraction">
+                  <div class="ai-ex-label"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>AI Extracted Action Items</div>
+                  <div class="ai-ex-item"><div class="ai-ex-bullet">✓</div>Confirm Jean is compliant with twice-daily Lovenox injections</div>
+                  <div class="ai-ex-item"><div class="ai-ex-bullet">!</div>Bring complete medication list to March 3 appointment — <strong style="color:var(--amber);">prepare now</strong></div>
+                  <div class="ai-ex-item"><div class="ai-ex-bullet">?</div>Transition decision expected March 3 — review open questions before appointment</div>
+                </div>
+                <div class="draft-reply">
+                  <div class="dr-label"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>AI-Drafted Reply — Review Before Sending</div>
+                  <div class="dr-text">"Thank you for the renewal. Jean is continuing her twice-daily Lovenox injections as prescribed and has been compliant. We will bring a complete updated medication list to the March 3 appointment. We also have a few questions prepared regarding the INR target range and the hypercoagulability panel results — looking forward to discussing."</div>
+                  <div class="dr-actions">
+                    <button class="btn btp bsm">Send via MyChart</button>
+                    <button class="btn bto bsm">Edit Before Sending</button>
+                    <button class="btn bto bsm">Discard</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="msg-item">
+                <div class="msg-meta"><span class="msg-sender">Marc Mancuso (You)</span><span class="msg-date">Feb 24, 2026 · 9:02 AM</span></div>
+                <div class="msg-preview">Dr. Zipin, wanted to confirm Jean's March 3 appointment and ask whether the hypercoagulability test results are back. We haven't seen them in the portal.</div>
+              </div>
+              <div class="msg-item">
+                <div class="msg-meta"><span class="msg-sender">Dr. Zipin's Office</span><span class="msg-date">Feb 25, 2026 · 11:47 AM</span></div>
+                <div class="msg-preview">Appointment confirmed for March 3 at 10:30 AM. Regarding the lab results — we will have those available at the appointment. Please plan to discuss at that time.</div>
+                <div class="ai-extraction">
+                  <div class="ai-ex-label"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>AI Note</div>
+                  <div class="ai-ex-item"><div class="ai-ex-bullet">!</div>Lab results confirmed available at appointment — add to prep questions</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MESSAGE HUB PANEL — Van Why -->
+        <div class="analysis-panel" id="panel-msg-vw">
+          <div class="msg-thread">
+            <div class="msg-thread-header">
+              <div class="msg-thread-ava" style="background:linear-gradient(135deg,#1A6B9E,#2196F3);">VW</div>
+              <div style="flex:1"><div class="msg-thread-name">Dr. David Van Why — Physiatry/Rehab</div><div class="msg-thread-portal">Via MyJeffersonHealth · Discharge thread</div></div>
+              <div class="msg-thread-analyzed"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>AI Analyzed</div>
+            </div>
+            <div class="msg-list">
+              <div class="msg-item">
+                <div class="msg-meta"><span class="msg-sender">Dr. Van Why's Team</span><span class="msg-date">Jan 15, 2026 · Discharge day</span></div>
+                <div class="msg-preview">Jean was discharged from Moss Rehab today. Home physical therapy and occupational therapy should be arranged within 5 days. Speech therapy to continue 3x weekly. Follow up with Dr. Van Why in 4–6 weeks for physiatry reassessment.</div>
+                <div class="ai-extraction">
+                  <div class="ai-ex-label"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>AI Extracted — Discharge Instructions</div>
+                  <div class="ai-ex-item"><div class="ai-ex-bullet">✓</div>Home PT/OT arranged within 5 days of discharge — <strong style="color:var(--green);">Confirmed (weekly visits active)</strong></div>
+                  <div class="ai-ex-item"><div class="ai-ex-bullet">✓</div>Speech therapy 3x weekly continuing</div>
+                  <div class="ai-ex-item"><div class="ai-ex-bullet">!</div>Dr. Van Why follow-up physiatry appt in 4–6 weeks — <strong style="color:var(--amber);">Not yet scheduled</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="al a" style="margin-top:0;"><div class="al-ic">📅</div><div style="flex:1"><div class="al-tt">Action Required: Dr. Van Why Follow-up Not Scheduled</div><div class="al-bd">Per discharge instructions, a physiatry reassessment was due 4–6 weeks post-discharge (by Feb 26). No appointment found in connected portals.</div><button class="al-btn">Schedule Now</button></div></div>
+        </div>
+
+      </div><!-- /ai-right-body -->
+    </div><!-- /ai-right -->
+  </div><!-- /ai-shell -->
+    </div><!-- /main -->
+  </div><!-- /app -->
+</div>
+
+<!-- ════ SCREEN 7: MESSAGES ════ -->
+<div class="sp" id="s6">
+  <div class="msg-screen">
+    <!-- Left: provider list -->
+    <div class="msg-sidebar">
+      <div class="msg-sidebar-header">
+        <div>
+          <div class="msg-sidebar-title">Messages</div>
+          <div style="font-size:11px;color:var(--t3);margin-top:2px;">Provider MyChart threads</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;color:var(--violet);background:var(--violet-p);padding:4px 10px;border-radius:var(--rp);">🧠 AI On</div>
+      </div>
+      <div class="msg-provider-list">
+        <!-- Connected providers -->
+        <div style="font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.07em;padding:8px 10px 6px;">Connected</div>
+
+        <div class="msg-provider-item active" onclick="showThread('zipin',this)">
+          <div class="msg-prov-ava" style="background:linear-gradient(135deg,#7B3FA0,#9B59B6);">HZ</div>
+          <div style="flex:1;min-width:0;">
+            <div class="msg-prov-name">Dr. Zipin — Hematology</div>
+            <div class="msg-prov-preview">Lovenox renewal confirmed…</div>
+          </div>
+          <div class="msg-prov-ai">🧠 2</div>
+        </div>
+
+        <div class="msg-provider-item" onclick="showThread('vw',this)">
+          <div class="msg-prov-ava" style="background:linear-gradient(135deg,#1A6B9E,#2196F3);">VW</div>
+          <div style="flex:1;min-width:0;">
+            <div class="msg-prov-name">Dr. Van Why — Rehab</div>
+            <div class="msg-prov-preview">Discharge instructions…</div>
+          </div>
+          <div class="msg-prov-unread">1</div>
+        </div>
+
+        <!-- Locked providers -->
+        <div style="font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.07em;padding:14px 10px 6px;">Connect to unlock</div>
+
+        <div class="msg-provider-item locked" onclick="showUpgradeGate()">
+          <div class="msg-prov-ava" style="background:#0066CC;">C</div>
+          <div style="flex:1;min-width:0;">
+            <div class="msg-prov-name" style="color:var(--t3);">Dr. Hower — PCP</div>
+            <div class="msg-prov-preview">Capital Health MyChart</div>
+          </div>
+          <div class="msg-prov-lock">🔒</div>
+        </div>
+
+        <div class="msg-provider-item locked" onclick="showUpgradeGate()">
+          <div class="msg-prov-ava" style="background:#0066CC;">C</div>
+          <div style="flex:1;min-width:0;">
+            <div class="msg-prov-name" style="color:var(--t3);">Dr. Drucker — Cardiology</div>
+            <div class="msg-prov-preview">Capital Health MyChart</div>
+          </div>
+          <div class="msg-prov-lock">🔒</div>
+        </div>
+
+        <div class="msg-provider-item locked" onclick="showUpgradeGate()">
+          <div class="msg-prov-ava" style="background:#8b0000;">F</div>
+          <div style="flex:1;min-width:0;">
+            <div class="msg-prov-name" style="color:var(--t3);">Fox Chase Oncology</div>
+            <div class="msg-prov-preview">Fox Chase MyChart</div>
+          </div>
+          <div class="msg-prov-lock">🔒</div>
+        </div>
+
+        <button class="btn btp bsm bfw" style="margin-top:16px;" onclick="showUpgradeGate()">
+          + Connect More Portals
+        </button>
+      </div>
+    </div>
+
+    <!-- Right: message thread -->
+    <div class="msg-main" id="msg-main-area">
+
+      <!-- Thread: Dr. Zipin -->
+      <div id="thread-zipin" class="msg-thread-view" style="display:flex;flex-direction:column;height:100%;">
+        <div class="msg-main-header">
+          <div class="msg-prov-ava" style="background:linear-gradient(135deg,#7B3FA0,#9B59B6);width:36px;height:36px;border-radius:10px;">HZ</div>
+          <div style="flex:1;">
+            <div class="msg-main-dr">Dr. Howard S. Zipin</div>
+            <div class="msg-main-sub">Hematology · Doylestown Hospital MyChart · 3 messages</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:7px;font-size:11px;font-weight:600;color:var(--violet);background:var(--violet-p);border:1px solid rgba(108,92,231,.2);padding:5px 11px;border-radius:var(--rp);">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+            AI analyzing this thread
+          </div>
+        </div>
+
+        <div class="msg-body" style="flex:1;overflow-y:auto;">
+          <!-- Message 1 from Dr -->
+          <div class="bubble-row from-dr">
+            <div class="bubble-ava" style="background:linear-gradient(135deg,#7B3FA0,#9B59B6);">HZ</div>
+            <div>
+              <div class="bubble">Jean's Lovenox prescription has been renewed for 30 days. Please confirm she is continuing twice-daily injections as instructed. We will discuss transition at the March 3 appointment. Please bring a list of all current medications.</div>
+              <div class="bubble-time">Feb 28, 2026 · 2:14 PM · Dr. Zipin's Office</div>
+            </div>
+          </div>
+          <!-- AI extraction -->
+          <div class="ai-inline">
+            <div class="ai-inline-label"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>AI extracted 2 action items</div>
+            <div class="ai-inline-item"><div class="ai-bullet">✓</div>Confirm Jean is compliant with twice-daily Lovenox</div>
+            <div class="ai-inline-item"><div class="ai-bullet" style="background:var(--amber-p);color:var(--amber);">!</div><strong>Bring complete medication list to Mar 3</strong> — prepare this now</div>
+          </div>
+          <!-- AI draft reply -->
+          <div class="draft-bar">
+            <div class="draft-bar-label"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>AI-drafted reply — review before sending</div>
+            <div class="draft-bar-text">"Thank you for the renewal. Jean is continuing her twice-daily Lovenox injections as prescribed and has been fully compliant. We will bring a complete updated medication list to the March 3 appointment. We also have a few questions prepared regarding the INR target range and hypercoagulability panel results — looking forward to discussing."</div>
+            <div class="draft-bar-actions">
+              <button class="draft-bar-send">Send via MyChart →</button>
+              <button class="draft-bar-edit">Edit First</button>
+            </div>
+          </div>
+
+          <!-- Divider -->
+          <div style="display:flex;align-items:center;gap:10px;margin:18px 0;"><div style="flex:1;height:1px;background:var(--bs);"></div><span style="font-size:10.5px;color:var(--t3);">Feb 24</span><div style="flex:1;height:1px;background:var(--bs);"></div></div>
+
+          <!-- Message 2 from Marc -->
+          <div class="bubble-row from-me">
+            <div class="bubble-ava" style="background:linear-gradient(135deg,var(--teal),var(--teal-l));">MJ</div>
+            <div>
+              <div class="bubble">Dr. Zipin, wanted to confirm Jean's March 3 appointment and ask whether the hypercoagulability test results are back. We haven't seen them in the portal.</div>
+              <div class="bubble-time">Feb 24, 2026 · 9:02 AM</div>
+            </div>
+          </div>
+
+          <!-- Message 3 reply -->
+          <div class="bubble-row from-dr">
+            <div class="bubble-ava" style="background:linear-gradient(135deg,#7B3FA0,#9B59B6);">HZ</div>
+            <div>
+              <div class="bubble">Appointment confirmed for March 3 at 10:30 AM. Regarding the lab results — we will have those available at the appointment. Please plan to discuss at that time.</div>
+              <div class="bubble-time">Feb 25, 2026 · 11:47 AM · Dr. Zipin's Office</div>
+            </div>
+          </div>
+          <div class="ai-inline">
+            <div class="ai-inline-label"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>AI note</div>
+            <div class="ai-inline-item"><div class="ai-bullet" style="background:var(--amber-p);color:var(--amber);">!</div>Lab results will be available at appointment — already added to your appointment prep questions</div>
+          </div>
+
+          <!-- Complete upsell for auto-send -->
+          <div class="complete-upsell">
+            <div style="font-size:20px;">⚡</div>
+            <div class="complete-upsell-text"><strong style="color:white;">Complete plan:</strong> Auto-send approved AI drafts directly via MyChart — no copy-paste needed. Also unlocks AI scheduling of follow-up messages.</div>
+            <button class="complete-upsell-btn" onclick="openCO('complete')">Upgrade to Complete</button>
+          </div>
+        </div>
+
+        <!-- Compose bar -->
+        <div class="msg-compose">
+          <textarea class="msg-compose-input" placeholder="Write a message to Dr. Zipin's office…" rows="2"></textarea>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <button class="btn btn-v bsm">🧠 Draft with AI</button>
+            <button class="btn btp bsm">Send</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thread: Dr. Van Why -->
+      <div id="thread-vw" class="msg-thread-view" style="display:none;flex-direction:column;height:100%;">
+        <div class="msg-main-header">
+          <div class="msg-prov-ava" style="background:linear-gradient(135deg,#1A6B9E,#2196F3);width:36px;height:36px;border-radius:10px;">VW</div>
+          <div style="flex:1;">
+            <div class="msg-main-dr">Dr. David Van Why</div>
+            <div class="msg-main-sub">Physiatry / Rehab · MyJeffersonHealth · Discharge thread</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:7px;font-size:11px;font-weight:600;color:var(--violet);background:var(--violet-p);border:1px solid rgba(108,92,231,.2);padding:5px 11px;border-radius:var(--rp);">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+            AI analyzing this thread
+          </div>
+        </div>
+
+        <div class="msg-body" style="flex:1;overflow-y:auto;">
+          <div class="bubble-row from-dr">
+            <div class="bubble-ava" style="background:linear-gradient(135deg,#1A6B9E,#2196F3);">VW</div>
+            <div>
+              <div class="bubble">Jean was discharged from Moss Rehab today. Home physical therapy and occupational therapy should be arranged within 5 days. Speech therapy to continue 3x weekly. Follow up with Dr. Van Why in 4–6 weeks for physiatry reassessment.</div>
+              <div class="bubble-time">Jan 15, 2026 · Discharge message</div>
+            </div>
+          </div>
+          <div class="ai-inline">
+            <div class="ai-inline-label"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>AI extracted discharge instructions</div>
+            <div class="ai-inline-item"><div class="ai-bullet" style="background:var(--green-p);color:var(--green);">✓</div>Home PT/OT within 5 days — <strong style="color:var(--green);">Active (weekly visits confirmed)</strong></div>
+            <div class="ai-inline-item"><div class="ai-bullet" style="background:var(--green-p);color:var(--green);">✓</div>Speech therapy 3x weekly — <strong style="color:var(--green);">Active</strong></div>
+            <div class="ai-inline-item"><div class="ai-bullet" style="background:var(--red-p);color:var(--red);">!</div>Physiatry follow-up 4–6 weeks post-discharge — <strong style="color:var(--red);">Not yet scheduled (overdue Feb 26)</strong></div>
+          </div>
+          <div class="al a" style="margin:0 0 14px 0;">
+            <div class="al-ic">📅</div>
+            <div style="flex:1">
+              <div class="al-tt">Follow-up Appointment Not Scheduled — Overdue</div>
+              <div class="al-bd">Per discharge, physiatry reassessment was due by Feb 26. AI has drafted a message to schedule.</div>
+              <button class="al-btn">Schedule via MyChart →</button>
+            </div>
+          </div>
+          <div class="draft-bar">
+            <div class="draft-bar-label"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>AI-drafted follow-up — review before sending</div>
+            <div class="draft-bar-text">"Dr. Van Why, I wanted to follow up on Jean's discharge instructions from January 15. We have been continuing home PT, OT, and speech therapy as directed. I noticed that the physiatry reassessment appointment was not yet scheduled — Jean was discharged on January 15, so we are past the 4–6 week window. Would it be possible to schedule a follow-up? Thank you."</div>
+            <div class="draft-bar-actions">
+              <button class="draft-bar-send">Send via MyChart →</button>
+              <button class="draft-bar-edit">Edit First</button>
+            </div>
+          </div>
+          <div class="complete-upsell">
+            <div style="font-size:20px;">⚡</div>
+            <div class="complete-upsell-text"><strong style="color:white;">Complete plan:</strong> Auto-send approved drafts, set automated follow-up reminders, and let the AI monitor for responses on your behalf.</div>
+            <button class="complete-upsell-btn" onclick="openCO('complete')">Upgrade to Complete</button>
+          </div>
+        </div>
+
+        <div class="msg-compose">
+          <textarea class="msg-compose-input" placeholder="Write a message to Dr. Van Why's office…" rows="2"></textarea>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <button class="btn btn-v bsm">🧠 Draft with AI</button>
+            <button class="btn btp bsm">Send</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Locked/upgrade gate (hidden by default) -->
+      <div id="thread-locked" class="msg-locked-gate" style="display:none;">
+        <div class="gate-orb">💬</div>
+        <div class="gate-hl">Connect Capital Health MyChart<br>to unlock this thread</div>
+        <div class="gate-body">This provider uses Capital Health MyChart. Connect your portal and upgrade to Care+ or Complete to read, analyze, and respond to messages — all in one place.</div>
+
+        <div class="blur-preview">
+          <div class="blur-inner">
+            <div class="bubble-row from-dr" style="padding:8px 16px;">
+              <div class="bubble-ava" style="background:#0066CC;width:28px;height:28px;border-radius:8px;">AH</div>
+              <div><div class="bubble">Jean's recent bloodwork results are back. Everything looks within normal range except her TSH which we will want to discuss at your next visit. Her Levothyroxine dose may need adjustment.</div></div>
+            </div>
+            <div class="bubble-row from-me" style="padding:8px 16px;">
+              <div class="bubble-ava" style="background:var(--teal);width:28px;height:28px;border-radius:8px;">MJ</div>
+              <div><div class="bubble" style="background:var(--navy);color:white;">Thank you Dr. Hower. Should we adjust the dose before the March 12 visit or wait until then?</div></div>
+            </div>
+          </div>
+          <div class="blur-overlay"><div class="blur-label">🔒 Connect Capital Health to read this thread</div></div>
+        </div>
+
+        <div class="gate-features">
+          <div class="gate-feat">
+            <div class="gate-feat-ico" style="background:var(--teal-p);">🔗</div>
+            <div><div class="gate-feat-title">Sync provider messages automatically</div><div class="gate-feat-sub">Every MyChart thread in one inbox — no portal-hopping</div></div>
+          </div>
+          <div class="gate-feat">
+            <div class="gate-feat-ico" style="background:var(--violet-p);">🧠</div>
+            <div><div class="gate-feat-title">AI extracts action items from every message</div><div class="gate-feat-sub">Flags follow-ups, overdue instructions, and clinical decisions</div></div>
+          </div>
+          <div class="gate-feat">
+            <div class="gate-feat-ico" style="background:rgba(108,92,231,.1);">✍️</div>
+            <div><div class="gate-feat-title">AI drafts provider replies for your review</div><div class="gate-feat-sub">Professional, accurate responses — you approve before sending</div></div>
+          </div>
+        </div>
+
+        <div class="gate-tier-pills">
+          <div class="gate-pill care">✓ Care+ $30/mo — Connect portals + AI analysis</div>
+          <div class="gate-pill complete">⚡ Complete $70/mo — Auto-send + agent actions</div>
+        </div>
+
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btp blg" onclick="openCO('care')">Upgrade to Care+ — $30/mo</button>
+          <button class="btn btn-v blg" onclick="openCO('complete')">Get Complete — $70/mo</button>
+        </div>
+        <p style="font-size:11.5px;color:var(--t3);margin-top:14px;">10-day free trial included · Cancel anytime · HIPAA compliant</p>
+      </div>
+
+    </div><!-- /msg-main -->
+  </div><!-- /msg-screen -->
+</div>
+
+<!-- ════ SCREEN 6: PRICING ════ -->
+<div class="sp" id="s5">
+  <div class="pc-bg">
+    <div class="pch anim">
+      <div class="trbdg">🎉 10-day free trial · All features unlocked · No credit card required</div>
+      <div class="pch-hl">The peace of mind plan<br>your family deserves</div>
+      <div class="pch-sub">Start free, upgrade when you're ready. Every paid plan includes everything in free, plus the AI and integrations that transform caregiving into clarity.</div>
+      <div style="display:flex;justify-content:center;">
+        <div class="btg"><div class="to on" id="mo-o" onclick="setB('mo')">Monthly</div><div class="to" id="an-o" onclick="setB('an')">Annual <span class="sc">Save 30%</span></div></div>
+      </div>
+    </div>
+    <div class="pg anim">
+      <div class="pc2" onclick="openCO('free')">
+        <div class="ptier">Free Forever</div><div class="pname">Essentials</div>
+        <div class="ppr"><div class="pamt">$0</div><div class="pper">/month</div></div>
+        <div class="pnote" id="fn"></div><div class="pdiv"></div>
+        <div class="pf">
+          <div class="fi3"><div class="fc y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>Medication tracker (up to 10)</div>
+          <div class="fi3"><div class="fc y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>Appointment calendar</div>
+          <div class="fi3"><div class="fc y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>Document vault (5 docs)</div>
+          <div class="fi3"><div class="fc y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>Care team directory</div>
+          <div class="fi3"><div class="fc y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>AI analyst (10 queries/mo)</div>
+          <div class="fi3" style="opacity:.38"><div class="fc n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg></div>Records analysis</div>
+          <div class="fi3" style="opacity:.38"><div class="fc n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg></div>Appointment prep questions</div>
+          <div class="fi3" style="opacity:.38"><div class="fc n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg></div>MyChart message analysis</div>
+        </div>
+        <button class="btn bto bfw">Get Started Free</button>
+      </div>
+      <div class="pc2 ft" onclick="openCO('care')">
+        <div class="ftl">⭐ MOST POPULAR</div>
+        <div class="ptier">Care+</div><div class="pname">Connected</div>
+        <div class="ppr"><div class="pamt" id="cp-p">$30</div><div class="pper">/month</div></div>
+        <div class="pnote" id="cp-n"></div><div class="pdiv"></div>
+        <div class="pf">
+          <div class="fi3"><div class="fc y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div><strong>Everything in Essentials</strong></div>
+          <div class="fi3"><div class="fc y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>Epic MyChart / FHIR portal sync</div>
+          <div class="fi3"><div class="fc y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>🧠 AI records analysis (3 portals)</div>
+          <div class="fi3"><div class="fc y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>🧠 Appointment prep questions</div>
+          <div class="fi3"><div class="fc y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>OptumRx refill tracking</div>
+          <div class="fi3"><div class="fc y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>Family Circle (4 members)</div>
+          <div class="fi3"><div class="fc y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>Unlimited AI analyst</div>
+          <div class="fi3" style="opacity:.38"><div class="fc n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg></div>MyChart message analysis + drafts</div>
+        </div>
+        <button class="btn btp bfw">Start 10-Day Trial</button>
+      </div>
+      <div class="pc2" onclick="openCO('complete')">
+        <div class="ptier">Complete</div><div class="pname">Full Suite</div>
+        <div class="ppr"><div class="pamt" id="co-p">$70</div><div class="pper">/month</div></div>
+        <div class="pnote" id="co-n"></div><div class="pdiv"></div>
+        <div class="pf">
+          <div class="fi3"><div class="fc y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div><strong>Everything in Care+</strong></div>
+          <div class="fi3"><div class="fc y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>🧠 MyChart message analysis + AI reply drafts</div>
+          <div class="fi3"><div class="fc y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>🧠 Cross-provider contradiction detection</div>
+          <div class="fi3"><div class="fc y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>Medical Guardian integration</div>
+          <div class="fi3"><div class="fc y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>Insurance cost estimator</div>
+          <div class="fi3"><div class="fc y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>Family Circle (6 members)</div>
+          <div class="fi3"><div class="fc y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>AI agent actions + automation</div>
+          <div class="fi3"><div class="fc y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>Priority support · Dedicated rep</div>
+        </div>
+        <button class="btn btn-nv bfw">Start 10-Day Trial</button>
+      </div>
+    </div>
+    <div style="text-align:center;padding:0 16px 24px;">
+      <p style="font-size:12px;color:var(--t3);margin-bottom:11px;">HIPAA Compliant · Powered by Anthropic Claude API · Data never sold · Cancel anytime</p>
+      <div style="display:flex;gap:24px;justify-content:center;flex-wrap:wrap;">
+        <span style="font-size:12px;color:var(--t2);">🔒 256-bit encryption</span>
+        <span style="font-size:12px;color:var(--t2);">🏥 HIPAA + BAA</span>
+        <span style="font-size:12px;color:var(--t2);">💳 Cancel anytime</span>
+        <span style="font-size:12px;color:var(--t2);">🧠 Claude AI</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /area -->
+</div><!-- /chrome -->
+
+<!-- ══ CHECKOUT MODAL ══ -->
+<div class="ov" id="co-ov" onclick="closeCO(event)">
+  <div class="mo" onclick="event.stopPropagation()">
+    <button class="mc" onclick="closeCOBtn()">✕</button>
+    <div style="margin-bottom:16px;"><div style="font-family:'Fraunces',serif;font-size:20px;font-weight:600;color:var(--navy);margin-bottom:3px;">Start your free trial</div><div style="font-size:12px;color:var(--t3);">10 days free · Auto-renews · Cancel anytime</div></div>
+    <div class="mpb"><div><div class="mpn" id="mpn">Care+ Connected</div><div class="mpd" id="mpd">10-day free trial · then $30/month</div></div><div class="mpp" id="mpp">$30<span style="font-size:14px;color:rgba(255,255,255,.45);">/mo</span></div></div>
+    <div class="mtn">🎉 Your card won't be charged until Day 11. Cancel anytime before then — no questions asked.</div>
+    <div class="fg"><label class="fl">Full Name</label><input class="fi2" type="text" value="Marc J. Mancuso"></div>
+    <div class="fg"><label class="fl">Email</label><input class="fi2" type="email" value="marc@email.com"></div>
+    <div class="fg"><label class="fl">Card Number</label><div class="ci"><div class="ci-ico"><svg width="20" height="14" viewBox="0 0 22 16" fill="none"><rect x=".5" y=".5" width="21" height="15" rx="2.5" stroke="#CBD5E0"/><rect y="3" width="22" height="4" fill="#CBD5E0"/><rect x="2" y="9" width="4" height="2" rx="1" fill="#CBD5E0"/><rect x="8" y="9" width="4" height="2" rx="1" fill="#CBD5E0"/></svg></div><input class="fi2" type="text" placeholder="1234 5678 9012 3456"></div></div>
+    <div class="fr"><div class="fg"><label class="fl">Expiry</label><input class="fi2" type="text" placeholder="MM / YY"></div><div class="fg"><label class="fl">CVC</label><input class="fi2" type="text" placeholder="•••"></div></div>
+    <div class="fg"><label class="fl">Billing ZIP</label><input class="fi2" type="text" placeholder="19115"></div>
+    <div class="acb"><input type="checkbox" id="acb"><label for="acb">Switch to annual and <strong style="color:var(--green);">save 30%</strong> — <span id="acbl">$252/year instead of $360</span></label></div>
+    <div class="sn"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Secured by Stripe · 256-bit TLS · PCI DSS</div>
+    <button class="btn btp bfw blg" style="margin-top:18px;" onclick="confirmCO()">Start 10-Day Free Trial →</button>
+    <p style="text-align:center;font-size:10.5px;color:var(--t3);margin-top:11px;line-height:1.5;">By starting your trial you agree to our <a href="#" style="color:var(--teal);">Terms</a> and <a href="#" style="color:var(--teal);">Privacy Policy</a>.</p>
+  </div>
+</div>
+<div class="ov" id="suc-ov">
+  <div class="mo" style="text-align:center;padding:42px 32px;position:relative;">
+    <div class="suc-ic">🎉</div>
+    <div style="font-family:'Fraunces',serif;font-size:23px;font-weight:600;color:var(--navy);margin-bottom:9px;">You're in!</div>
+    <div style="font-size:14px;color:var(--t2);line-height:1.65;margin-bottom:22px;">Your 10-day free trial has started. All 6 features are unlocked — including the AI Analyst.</div>
+    <div style="background:var(--cream);border-radius:var(--rm);padding:13px 16px;margin-bottom:22px;text-align:left;"><div style="font-size:11px;color:var(--t3);margin-bottom:3px;">Trial ends</div><div style="font-weight:700;color:var(--navy);">March 14, 2026 · Auto-renews to selected plan</div></div>
+    <button class="btn btp bfw blg" onclick="closeSuc()">Take Me to My Dashboard</button>
+  </div>
+</div>
+
+<script>
+// Screen nav
+function go(i,btn){
+  document.querySelectorAll('.sp').forEach(p=>p.classList.remove('on'));
+  document.getElementById('s'+i).classList.add('on');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  if(btn)btn.classList.add('on');
+}
+
+// AI Analyst sub-tabs
+function setAiTab(tab,btn){
+  document.querySelectorAll('.ai-tab').forEach(t=>t.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.ai-feed-panel').forEach(p=>p.style.display='none');
+  document.getElementById('feed-'+tab).style.display='flex';
+  document.getElementById('feed-'+tab).style.flexDirection='column';
+  // Show default panel
+  if(tab==='insights')showInsight('contra');
+  if(tab==='prep')showPrep('zipin');
+  if(tab==='messages')showMsg('zipin');
+}
+
+// Insight panels
+function showInsight(id){
+  document.querySelectorAll('.analysis-panel').forEach(p=>p.classList.remove('on'));
+  document.getElementById('panel-'+id).classList.add('on');
+  document.querySelectorAll('#feed-insights .intel-card').forEach(c=>c.classList.remove('active'));
+  const titles={contra:'Records Analysis — Cross-Provider Contradiction',aphasia:'Records Analysis — Aphasia Severity Discrepancy',gap:'Records Analysis — Hypercoagulability Care Gap'};
+  const subs={contra:'Jean A. Mancuso · Analyzing notes from Dr. Zipin (12/25) and Dr. Drucker (1/8)',aphasia:'Jean A. Mancuso · Analyzing Moss Rehab PT, OT, and Speech notes Jan 7–15',gap:'Jean A. Mancuso · Testing ordered 12/25 — results missing from all portals'};
+  document.getElementById('ai-right-title').textContent=titles[id]||'Records Analysis';
+  document.getElementById('ai-right-sub').textContent=subs[id]||'';
+}
+document.querySelectorAll('#feed-insights .intel-card').forEach((c,i)=>{
+  const ids=['contra','aphasia','gap'];
+  c.onclick=()=>showInsight(ids[i]);
+});
+
+// Aphasia panel (simple)
+const aphasiaPanel=document.createElement('div');
+aphasiaPanel.className='analysis-panel';
+aphasiaPanel.id='panel-aphasia';
+aphasiaPanel.innerHTML=`<div class="insight-block"><div class="ib-header"><div class="ib-badge insight">💡 INSIGHT</div><div class="ib-title">Aphasia Severity Rated Inconsistently Across Moss Rehab Therapy Notes</div></div><div class="ib-body">Across nine Moss Rehab therapy sessions (January 7–15, 2026), Jean's aphasia severity is described with inconsistent language across disciplines. PT notes describe her as "communicating basic needs effectively," while Speech Therapy notes document "moderate-to-severe expressive aphasia with significant word-finding difficulty." OT notes use "functional communication with support." These divergent assessments may reflect genuine variability, disciplinary framing differences, or documentation inconsistency — but they create ambiguity for home care planning and family communication expectations.</div><div class="source-chips"><div class="source-chip"><div class="source-chip-dot" style="background:#003087;"></div>Moss Rehab PT Notes — Jan 7–15</div><div class="source-chip"><div class="source-chip-dot" style="background:#003087;"></div>Moss Rehab Speech Notes — Jan 9–15</div><div class="source-chip"><div class="source-chip-dot" style="background:#003087;"></div>Moss Rehab OT Notes — Jan 8–15</div></div><div class="ib-action"><strong>Recommended action:</strong> At the next speech therapy or physiatry appointment, ask for a unified, documented aphasia severity rating on a standardized scale (e.g., WAB-R or ASHA scale) to set consistent expectations for home care and family communication.</div></div>`;
+document.querySelector('#s4 .ai-right-body').appendChild(aphasiaPanel);
+
+// Prep panels
+function showPrep(id){
+  document.querySelectorAll('.analysis-panel').forEach(p=>p.classList.remove('on'));
+  document.getElementById('panel-prep-'+id).classList.add('on');
+  document.querySelectorAll('#feed-prep .intel-card').forEach(c=>c.classList.remove('active'));
+  const titles={zipin:'Appointment Prep — Dr. Zipin, Hematology · March 3',hower:'Appointment Prep — Dr. Hower, PCP · March 12',drucker:'Appointment Prep — Dr. Drucker, Cardiology · March 20'};
+  document.getElementById('ai-right-title').textContent=titles[id]||'Appointment Prep';
+  document.getElementById('ai-right-sub').textContent='AI-generated questions based on Jean\'s active records and open clinical issues';
+}
+const feedPrepCards=document.querySelectorAll('#feed-prep .intel-card');
+const prepIds=['zipin','hower','drucker'];
+feedPrepCards.forEach((c,i)=>{c.onclick=()=>showPrep(prepIds[i]);});
+
+// Drucker prep panel
+const druckerPanel=document.createElement('div');
+druckerPanel.className='analysis-panel';
+druckerPanel.id='panel-prep-drucker';
+druckerPanel.innerHTML=`<div class="prep-card"><div class="prep-header"><div class="prep-dr-ava" style="background:linear-gradient(135deg,#1A6B9E,#2196F3);">DD</div><div style="flex:1"><div class="prep-dr-name">Dr. David Drucker</div><div class="prep-dr-spec">Cardiology · Capital Health</div></div><div class="prep-date"><div class="prep-date-num">20</div><div class="prep-date-mo">March 2026</div></div></div><div class="prep-urgency med">📅 Prep generates automatically March 18. Connect Capital Health MyChart for the most accurate questions.</div><div class="prep-questions"><div class="pq-title">Preview Questions — Based on Available Records</div><div class="pq-item"><div class="pq-num">1</div><div><div class="pq-text">Your January note references an INR target of 2.5–3.5 for Jean, while Dr. Zipin's December note shows 2.0–3.0. Have you and Dr. Zipin aligned on a unified target?</div><div class="pq-why">Source: Contradiction detected between Zipin 12/25 and Drucker 1/8 notes</div></div><span class="tag tr pq-tag">Critical</span></div><div class="pq-item"><div class="pq-num">2</div><div><div class="pq-text">Jean's diltiazem and metoprolol are both being used for A-fib rate control. Are both still indicated, and is there a preference for one over the other long-term?</div><div class="pq-why">Source: Active medication list — dual rate control agents</div></div><span class="tag ta pq-tag">Important</span></div><div class="pq-item"><div class="pq-num">3</div><div><div class="pq-text" style="color:var(--t3);font-style:italic;">+ 3 more questions available when Capital Health portal is connected</div></div></div></div><div class="prep-footer"><button class="btn btp bsm">Connect Capital Health</button><span style="margin-left:auto;font-size:11.5px;color:var(--t3);">Full prep available Mar 18</span></div></div>`;
+document.querySelector('#s4 .ai-right-body').appendChild(druckerPanel);
+
+// Message panels
+function showMsg(id){
+  document.querySelectorAll('.analysis-panel').forEach(p=>p.classList.remove('on'));
+  document.getElementById('panel-msg-'+id).classList.add('on');
+  document.querySelectorAll('#feed-messages .intel-card').forEach(c=>c.classList.remove('active'));
+  const titles={zipin:'Message Hub — Dr. Zipin, Doylestown Hospital MyChart',vw:'Message Hub — Dr. Van Why, MyJeffersonHealth'};
+  document.getElementById('ai-right-title').textContent=titles[id]||'Message Hub';
+  document.getElementById('ai-right-sub').textContent='AI reads every message thread, extracts action items, and drafts replies for your review';
+}
+const feedMsgCards=document.querySelectorAll('#feed-messages .intel-card');
+const msgIds=['zipin','vw'];
+feedMsgCards.forEach((c,i)=>{c.onclick=()=>showMsg(msgIds[i]);});
+
+// Billing toggle
+let bl='mo';
+function setB(m){
+  bl=m;
+  document.getElementById('mo-o').classList.toggle('on',m==='mo');
+  document.getElementById('an-o').classList.toggle('on',m==='an');
+  if(m==='an'){document.getElementById('cp-p').textContent='$21';document.getElementById('co-p').textContent='$49';document.getElementById('cp-n').textContent='Billed $252/year — save $108';document.getElementById('cp-n').style.color='var(--green)';document.getElementById('co-n').textContent='Billed $588/year — save $252';document.getElementById('co-n').style.color='var(--green)';}
+  else{document.getElementById('cp-p').textContent='$30';document.getElementById('co-p').textContent='$70';document.getElementById('cp-n').textContent='';document.getElementById('co-n').textContent='';}
+}
+const plans={care:{name:'Care+ Connected',mo:30,an:21},complete:{name:'Complete Suite',mo:70,an:49}};
+function openCO(plan){
+  if(plan==='free'){go(1,document.querySelectorAll('.tab')[1]);return;}
+  const p=plans[plan],pr=bl==='an'?p.an:p.mo;
+  document.getElementById('mpn').textContent=p.name;
+  document.getElementById('mpp').innerHTML=`$${pr}<span style="font-size:14px;color:rgba(255,255,255,.45);">/mo</span>`;
+  document.getElementById('mpd').textContent=bl==='an'?`10-day trial · then $${pr*12}/year`:`10-day trial · then $${p.mo}/month`;
+  const cb=document.getElementById('acb');
+  if(bl==='an'){cb.checked=true;cb.disabled=true;document.getElementById('acbl').textContent='already on annual billing';}
+  else{cb.checked=false;cb.disabled=false;document.getElementById('acbl').textContent=`$${p.an*12}/year instead of $${p.mo*12}`;}
+  document.getElementById('co-ov').classList.add('on');
+}
+function closeCO(e){if(e.target===document.getElementById('co-ov'))closeCOBtn();}
+function closeCOBtn(){document.getElementById('co-ov').classList.remove('on');}
+function confirmCO(){closeCOBtn();setTimeout(()=>document.getElementById('suc-ov').classList.add('on'),150);}
+function closeSuc(){document.getElementById('suc-ov').classList.remove('on');go(1,document.querySelectorAll('.tab')[1]);}
+
+// ── MESSAGES SCREEN ──────────────────────────────────────────
+function showThread(id, clickedItem) {
+  // Update sidebar active state
+  document.querySelectorAll('#s6 .msg-provider-item').forEach(el => el.classList.remove('active'));
+  if (clickedItem) clickedItem.classList.add('active');
+
+  // Hide all thread views and the locked gate
+  document.querySelectorAll('#s6 .msg-thread-view').forEach(el => el.style.display = 'none');
+  document.getElementById('thread-locked').style.display = 'none';
+
+  // Show the selected thread
+  const target = document.getElementById('thread-' + id);
+  if (target) {
+    target.style.display = 'flex';
+    target.style.flexDirection = 'column';
+    target.style.height = '100%';
+  }
+}
+
+function showUpgradeGate() {
+  // Deactivate sidebar items
+  document.querySelectorAll('#s6 .msg-provider-item').forEach(el => el.classList.remove('active'));
+
+  // Hide all thread views
+  document.querySelectorAll('#s6 .msg-thread-view').forEach(el => el.style.display = 'none');
+
+  // Show the locked upgrade gate
+  document.getElementById('thread-locked').style.display = 'flex';
+}
+
+// Fix AI Analyst tab — remove messages if tab no longer exists
+const setAiTabOrig = setAiTab;
+window.setAiTab = function(tab, btn) {
+  document.querySelectorAll('.ai-tab').forEach(t => t.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.ai-feed-panel').forEach(p => p.style.display = 'none');
+  const feedEl = document.getElementById('feed-' + tab);
+  if (feedEl) { feedEl.style.display = 'flex'; feedEl.style.flexDirection = 'column'; }
+  if (tab === 'insights') showInsight('contra');
+  if (tab === 'prep') showPrep('zipin');
+};
+</script>
+</body>
+</html>
